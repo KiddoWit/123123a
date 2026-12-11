@@ -415,7 +415,7 @@ export default function PricingSection() {
               {/* Order CTA */}
               <div className="pt-4 border-t border-[#fde68a]">
                 <a
-                  href="https://billing.maggiehost.xyz"
+                  href="https://discord.gg/yqhd6xwJyC"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3.5 sm:py-4 px-6 sm:px-8 rounded-xl bg-[#facc15] hover:bg-[#eab308] text-slate-950 font-black text-sm sm:text-base text-center block shadow-sm hover:shadow-md transition-all active:scale-[0.99] border border-yellow-400"

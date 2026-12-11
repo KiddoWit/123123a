@@ -47,7 +47,7 @@ export default function Footer() {
                     </li>
                     <li>
                       <a
-                        href="https://billing.maggiehost.xyz"
+                        href="https://discord.gg/yqhd6xwJyC"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:text-[#ca8a04] transition-colors"
@@ -93,7 +93,7 @@ export default function Footer() {
                     </li>
                     <li>
                       <a
-                        href="https://billing.maggiehost.xyz/submitticket.php"
+                        href="https://discord.gg/yqhd6xwJyC"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:text-[#ca8a04] transition-colors"

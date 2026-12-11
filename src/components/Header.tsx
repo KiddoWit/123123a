@@ -40,7 +40,7 @@ export default function Header() {
               Pricing
             </a>
             <a
-              href="https://billing.maggiehost.xyz"
+              href="https://discord.gg/yqhd6xwJyC"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[13px] font-semibold text-slate-700 hover:text-slate-950 transition-colors"
@@ -113,7 +113,7 @@ export default function Header() {
               Pricing
             </a>
             <a
-              href="https://billing.maggiehost.xyz"
+              href="https://discord.gg/yqhd6xwJyC"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}

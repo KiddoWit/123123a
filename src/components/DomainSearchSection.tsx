@@ -3,30 +3,32 @@
 import { useState, FormEvent } from "react";
 import { Search, ArrowRight } from "lucide-react";
 
+const DISCORD_URL = "https://discord.gg/yqhd6xwJyC";
+
 const tldCards = [
   {
     tld: ".in",
     price: "₹599",
     popular: true,
-    href: "https://billing.maggiehost.xyz/cart.php?a=add&domain=register&tld=in",
+    href: DISCORD_URL,
   },
   {
     tld: ".com",
     price: "₹999",
     popular: false,
-    href: "https://billing.maggiehost.xyz/cart.php?a=add&domain=register&tld=com",
+    href: DISCORD_URL,
   },
   {
     tld: ".net",
     price: "₹1,199",
     popular: false,
-    href: "https://billing.maggiehost.xyz/cart.php?a=add&domain=register&tld=net",
+    href: DISCORD_URL,
   },
   {
     tld: ".xyz",
     price: "₹199",
     popular: false,
-    href: "https://billing.maggiehost.xyz/cart.php?a=add&domain=register&tld=xyz",
+    href: DISCORD_URL,
   },
 ];
 
@@ -37,13 +39,7 @@ export default function DomainSearchSection() {
     e.preventDefault();
     const cleaned = domain.trim();
     if (!cleaned) return;
-    window.open(
-      `https://billing.maggiehost.xyz/cart.php?a=add&domain=register&query=${encodeURIComponent(
-        cleaned
-      )}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    window.open(DISCORD_URL, "_blank", "noopener,noreferrer");
   };
 
   return (
