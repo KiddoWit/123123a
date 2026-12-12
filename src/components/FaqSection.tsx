@@ -58,17 +58,17 @@ export default function FaqSection() {
             <Reveal>
               <div className="inline-flex items-center gap-2 mb-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#eab308]" />
-                <span className="text-xs font-bold uppercase tracking-wider text-[#a16207]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#a16207] dark:text-[#facc15]">
                   FAQ &amp; Assistance
                 </span>
               </div>
               <h2
                 id="faq-heading"
-                className="text-4xl sm:text-5xl font-black text-slate-950 tracking-tight mb-4"
+                className="text-4xl sm:text-5xl font-black text-slate-950 dark:text-white tracking-tight mb-4"
               >
                 Got Questions?
               </h2>
-              <p className="text-slate-600 font-medium text-sm leading-relaxed max-w-sm">
+              <p className="text-slate-600 dark:text-slate-400 font-medium text-sm leading-relaxed max-w-sm">
                 Everything you need to know about MaggiEHost Minecraft hosting,
                 KVM VPS servers, global performance, and supported payments.
               </p>
@@ -83,10 +83,10 @@ export default function FaqSection() {
                 return (
                   <Reveal key={item.question} delay={idx * 60}>
                     <article
-                      className={`bg-white border rounded-2xl overflow-hidden transition-all duration-300 ${
+                      className={`bg-white dark:bg-[#12161f] border rounded-2xl overflow-hidden transition-all duration-300 ${
                         isOpen
                           ? "border-[#eab308] shadow-xs ring-1 ring-[#facc15]/30"
-                          : "border-yellow-200/80 hover:border-yellow-300"
+                          : "border-yellow-200/80 dark:border-slate-800 hover:border-yellow-300 dark:hover:border-slate-700"
                       }`}
                     >
                       <button
@@ -98,8 +98,8 @@ export default function FaqSection() {
                         <span
                           className={`text-sm sm:text-base transition-colors ${
                             isOpen
-                              ? "text-slate-950 font-black"
-                              : "text-slate-800 group-hover:text-slate-950"
+                              ? "text-slate-950 dark:text-white font-black"
+                              : "text-slate-800 dark:text-slate-200 group-hover:text-slate-950 dark:group-hover:text-white"
                           }`}
                         >
                           {item.question}
@@ -108,7 +108,7 @@ export default function FaqSection() {
                           className={`flex-shrink-0 ml-4 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
                             isOpen
                               ? "bg-[#facc15] text-slate-950 rotate-180"
-                              : "bg-yellow-50 text-slate-600 group-hover:bg-yellow-100"
+                              : "bg-yellow-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 group-hover:bg-yellow-100 dark:group-hover:bg-white/10"
                           }`}
                         >
                           <svg
@@ -133,7 +133,7 @@ export default function FaqSection() {
                           isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
                         }`}
                       >
-                        <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-slate-700 text-xs sm:text-sm leading-relaxed font-medium bg-[#FEFCE8] border-t border-yellow-100 pt-4">
+                        <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed font-medium bg-[#FEFCE8] dark:bg-yellow-500/5 border-t border-yellow-100 dark:border-slate-800 pt-4">
                           {item.answer}
                         </div>
                       </div>

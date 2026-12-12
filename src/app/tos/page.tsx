@@ -16,16 +16,16 @@ export default function TermsPage() {
             Legal
           </span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight mb-3">
+        <h1 className="text-3xl sm:text-5xl font-black text-slate-950 dark:text-white tracking-tight mb-3">
           Terms of Service
         </h1>
-        <p className="text-slate-600 text-sm sm:text-base font-medium mb-8">
+        <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base font-medium mb-8">
           By purchasing or using MaggiE Host, you agree to the following terms.
         </p>
 
-        <div className="bg-white border border-yellow-200/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-xs space-y-6 text-sm text-slate-600 leading-relaxed">
+        <div className="bg-white dark:bg-[#12161f] border border-yellow-200/90 dark:border-slate-800 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-xs space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
           <section>
-            <h2 className="text-lg font-black text-slate-950 mb-2.5">
+            <h2 className="text-lg font-black text-slate-950 dark:text-white mb-2.5">
               1. Payments &amp; Refunds
             </h2>
             <ul className="list-disc pl-5 space-y-1.5">
@@ -54,7 +54,7 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-black text-slate-950 mb-2">
+            <h2 className="text-lg font-black text-slate-950 dark:text-white mb-2">
               2. Service Availability
             </h2>
             <p>
@@ -65,7 +65,7 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-black text-slate-950 mb-2">
+            <h2 className="text-lg font-black text-slate-950 dark:text-white mb-2">
               3. Acceptable Use
             </h2>
             <p>
@@ -75,7 +75,7 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-black text-slate-950 mb-2">
+            <h2 className="text-lg font-black text-slate-950 dark:text-white mb-2">
               4. Customer Responsibilities
             </h2>
             <p>
@@ -85,7 +85,7 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-black text-slate-950 mb-2">
+            <h2 className="text-lg font-black text-slate-950 dark:text-white mb-2">
               5. Suspension &amp; Termination
             </h2>
             <p>
@@ -96,7 +96,7 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-black text-slate-950 mb-2">
+            <h2 className="text-lg font-black text-slate-950 dark:text-white mb-2">
               6. Free Hosting &amp; Drops
             </h2>
             <p>
@@ -108,7 +108,7 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-black text-slate-950 mb-2">
+            <h2 className="text-lg font-black text-slate-950 dark:text-white mb-2">
               7. Changes &amp; Support
             </h2>
             <p>
@@ -117,21 +117,21 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <div className="pt-4 border-t border-yellow-100 space-y-3">
-            <p className="font-medium text-slate-700">
+          <div className="pt-4 border-t border-yellow-100 dark:border-slate-800 space-y-3">
+            <p className="font-medium text-slate-700 dark:text-slate-300">
               For technical support, billing issues, or refund requests, open a
               ticket in the{" "}
               <a
                 href="https://discord.gg/yqhd6xwJyC"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-[#a16207] hover:underline"
+                className="font-bold text-[#a16207] dark:text-[#facc15] hover:underline"
               >
                 official MaggiE Host Discord server
               </a>
               .
             </p>
-            <p className="font-semibold text-slate-900">
+            <p className="font-semibold text-slate-900 dark:text-white">
               By using our services, you acknowledge and agree to these terms.
             </p>
           </div>

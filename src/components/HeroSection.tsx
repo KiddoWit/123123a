@@ -18,14 +18,14 @@ export default function HeroSection() {
           <div className="w-full lg:w-[54%] max-w-2xl flex flex-col items-start">
             {/* Status Pill */}
             <div
-              className="animate-hero-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fef9c3] border border-[#fde047] mb-6"
+              className="animate-hero-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fef9c3] dark:bg-yellow-500/10 border border-[#fde047] dark:border-yellow-500/30 mb-6"
               style={{ animationDelay: "0ms" }}
             >
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#eab308] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#eab308]" />
               </span>
-              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#a16207]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#a16207] dark:text-[#facc15]">
                 {country
                   ? `LOW LATENCY HIGH PERFORMANCE SERVERS FOR ${country.toUpperCase()}`
                   : "LOW LATENCY HIGH PERFORMANCE GLOBAL SERVERS"}
@@ -35,7 +35,7 @@ export default function HeroSection() {
             {/* Hero H1 */}
             <h1
               id="hero-heading"
-              className="animate-hero-in text-[clamp(2.25rem,6vw,3.5rem)] lg:text-[clamp(2.85rem,4.1vw,4.5rem)] font-black text-slate-950 tracking-[-0.03em] leading-[1.06] mb-5"
+              className="animate-hero-in text-[clamp(2.25rem,6vw,3.5rem)] lg:text-[clamp(2.85rem,4.1vw,4.5rem)] font-black text-slate-950 dark:text-white tracking-[-0.03em] leading-[1.06] mb-5"
               style={{ animationDelay: "90ms" }}
             >
               Ultimate
@@ -64,7 +64,7 @@ export default function HeroSection() {
 
             {/* Subtitle */}
             <p
-              className="animate-hero-in text-slate-600 text-sm sm:text-base lg:text-[17px] font-medium leading-relaxed max-w-xl mb-8"
+              className="animate-hero-in text-slate-600 dark:text-slate-400 text-sm sm:text-base lg:text-[17px] font-medium leading-relaxed max-w-xl mb-8"
               style={{ animationDelay: "180ms" }}
             >
               Experience ultra-low ping servers with advanced DDoS protection.
@@ -87,7 +87,7 @@ export default function HeroSection() {
                 href="https://discord.gg/yqhd6xwJyC"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-white hover:bg-[#fefce8] border border-yellow-300 text-slate-900 font-bold text-sm shadow-2xs hover:shadow-xs hover:-translate-y-0.5 active:scale-95 transition-all"
+                className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-white dark:bg-[#12161f] hover:bg-[#fefce8] dark:hover:bg-[#1a202e] border border-yellow-300 dark:border-yellow-500/30 text-slate-900 dark:text-white font-bold text-sm shadow-2xs hover:shadow-xs hover:-translate-y-0.5 active:scale-95 transition-all"
               >
                 Talk to Us
               </a>
@@ -95,30 +95,30 @@ export default function HeroSection() {
 
             {/* Stats Row */}
             <div
-              className="animate-hero-in w-full max-w-lg grid grid-cols-3 gap-4 sm:gap-8 border-t border-yellow-200/80 pt-5"
+              className="animate-hero-in w-full max-w-lg grid grid-cols-3 gap-4 sm:gap-8 border-t border-yellow-200/80 dark:border-slate-800 pt-5"
               style={{ animationDelay: "340ms" }}
             >
               <div className="transition-transform duration-300 hover:-translate-y-0.5">
-                <p className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
+                <p className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white tracking-tight">
                   1Gbps
                 </p>
-                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">
+                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">
                   NETWORK PORT
                 </p>
               </div>
               <div className="transition-transform duration-300 hover:-translate-y-0.5">
-                <p className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
+                <p className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white tracking-tight">
                   99.9%
                 </p>
-                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">
+                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">
                   UPTIME
                 </p>
               </div>
               <div className="transition-transform duration-300 hover:-translate-y-0.5">
-                <p className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
+                <p className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white tracking-tight">
                   Always
                 </p>
-                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">
+                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">
                   DDOS PROTECTED
                 </p>
               </div>
@@ -142,7 +142,7 @@ export default function HeroSection() {
                   alt="MaggiEHost high-performance Minecraft and VPS server cluster"
                   width={500}
                   height={500}
-                  className="w-full h-full object-contain rounded-3xl mix-blend-multiply select-none transition-transform duration-500 hover:scale-105"
+                  className="w-full h-full object-contain rounded-3xl mix-blend-multiply dark:mix-blend-normal dark:ring-1 dark:ring-yellow-400/25 dark:shadow-[0_0_50px_-10px_rgba(250,204,21,0.25)] select-none transition-transform duration-500 hover:scale-105"
                 />
               </div>
             </div>

@@ -5,6 +5,7 @@ import OfferBar from "@/components/OfferBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CurrencyProvider } from "@/context/CurrencyContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -48,15 +49,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="font-sans antialiased bg-background text-text">
-        <CurrencyProvider>
-          <OfferBar />
-          <Header />
-          <div className="min-h-screen bg-background text-text overflow-x-hidden">
-            {children}
-            <Footer />
-          </div>
-        </CurrencyProvider>
+      <body className="font-sans antialiased bg-background text-text transition-colors duration-300">
+        <ThemeProvider>
+          <CurrencyProvider>
+            <OfferBar />
+            <Header />
+            <div className="min-h-screen bg-background text-text overflow-x-hidden transition-colors duration-300">
+              {children}
+              <Footer />
+            </div>
+          </CurrencyProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

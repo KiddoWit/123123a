@@ -15,13 +15,13 @@ export default function PrivacyPage() {
             Legal
           </span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight mb-6">
+        <h1 className="text-3xl sm:text-5xl font-black text-slate-950 dark:text-white tracking-tight mb-6">
           Privacy Policy
         </h1>
 
-        <div className="bg-white border border-yellow-200/90 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-xs space-y-6 text-sm text-slate-600 leading-relaxed">
+        <div className="bg-white dark:bg-[#12161f] border border-yellow-200/90 dark:border-slate-800 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-xs space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
           <section>
-            <h2 className="text-lg font-black text-slate-950 mb-2">
+            <h2 className="text-lg font-black text-slate-950 dark:text-white mb-2">
               1. Information We Collect
             </h2>
             <p>
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
             </p>
           </section>
           <section>
-            <h2 className="text-lg font-black text-slate-950 mb-2">
+            <h2 className="text-lg font-black text-slate-950 dark:text-white mb-2">
               2. How We Use Your Data
             </h2>
             <p>
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
             </p>
           </section>
           <section>
-            <h2 className="text-lg font-black text-slate-950 mb-2">
+            <h2 className="text-lg font-black text-slate-950 dark:text-white mb-2">
               3. Data Security &amp; Retention
             </h2>
             <p>

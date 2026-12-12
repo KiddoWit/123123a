@@ -83,18 +83,18 @@ export default function WhyChooseUsSection() {
             <div>
               <div className="inline-flex items-center gap-2 mb-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#eab308]" />
-                <span className="text-xs font-bold uppercase tracking-wider text-[#a16207]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#a16207] dark:text-[#facc15]">
                   Why Us / High Performance
                 </span>
               </div>
               <h2
                 id="why-heading"
-                className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight"
+                className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 dark:text-white tracking-tight"
               >
                 Why Choose MaggiEHost?
               </h2>
             </div>
-            <p className="text-slate-600 font-medium text-sm max-w-sm leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-400 font-medium text-sm max-w-sm leading-relaxed">
               Built from the ground up for gamers and developers worldwide who
               demand AMD power, KVM root control, NVMe speed, and honest
               pricing.
@@ -106,14 +106,14 @@ export default function WhyChooseUsSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
           {highlights.map((item, idx) => (
             <Reveal key={item.title} delay={idx * 90}>
-              <div className="h-full bg-white border border-yellow-200/90 rounded-2xl p-6 shadow-2xs hover:border-[#eab308] hover:shadow-md hover:-translate-y-1 transition-all duration-300 relative">
+              <div className="h-full bg-white dark:bg-[#12161f] border border-yellow-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-2xs hover:border-[#eab308] hover:shadow-md hover:-translate-y-1 transition-all duration-300 relative">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-2 h-2 rounded-full bg-[#eab308]" />
-                  <h3 className="text-xs font-black tracking-wider uppercase text-slate-950">
+                  <h3 className="text-xs font-black tracking-wider uppercase text-slate-950 dark:text-white">
                     {item.title}
                   </h3>
                 </div>
-                <p className="text-slate-600 text-sm font-medium leading-relaxed">
+                <p className="text-slate-600 dark:text-slate-400 text-sm font-medium leading-relaxed">
                   {item.description}
                 </p>
               </div>
@@ -123,7 +123,7 @@ export default function WhyChooseUsSection() {
 
         {/* Comparison Table */}
         <Reveal delay={140}>
-          <div className="bg-white rounded-2xl sm:rounded-3xl border border-yellow-200/90 shadow-xs overflow-hidden">
+          <div className="bg-white dark:bg-[#12161f] rounded-2xl sm:rounded-3xl border border-yellow-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[540px] text-left border-collapse">
                 <thead>
@@ -136,7 +136,7 @@ export default function WhyChooseUsSection() {
                         MaggiEHost
                       </div>
                     </th>
-                    <th className="py-3.5 px-4 sm:py-4 sm:px-6 text-xs font-bold uppercase tracking-wider text-slate-500 text-center w-1/3 bg-slate-50 border-b border-slate-100">
+                    <th className="py-3.5 px-4 sm:py-4 sm:px-6 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-center w-1/3 bg-slate-50 dark:bg-white/5 border-b border-slate-100 dark:border-slate-800">
                       Other Hosts
                     </th>
                   </tr>
@@ -145,12 +145,12 @@ export default function WhyChooseUsSection() {
                   {comparisonRows.map((row) => (
                     <tr
                       key={row.feature}
-                      className="border-b border-slate-100 last:border-b-0 transition-colors hover:bg-yellow-50/40"
+                      className="border-b border-slate-100 dark:border-slate-800 last:border-b-0 transition-colors hover:bg-yellow-50/40 dark:hover:bg-white/[0.02]"
                     >
-                      <td className="py-3.5 px-4 sm:py-4 sm:px-6 text-xs sm:text-sm font-bold text-slate-800">
+                      <td className="py-3.5 px-4 sm:py-4 sm:px-6 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
                         {row.feature}
                       </td>
-                      <td className="py-3.5 px-4 sm:py-4 sm:px-6 text-xs sm:text-sm font-bold text-slate-950 bg-[#fefce8] border-x border-[#fde68a] text-center">
+                      <td className="py-3.5 px-4 sm:py-4 sm:px-6 text-xs sm:text-sm font-bold text-slate-950 dark:text-yellow-100 bg-[#fefce8] dark:bg-yellow-500/10 border-x border-[#fde68a] dark:border-yellow-500/20 text-center">
                         <span className="inline-flex items-center justify-center gap-2">
                           <span>{row.maggiehost}</span>
                           <span className="w-4 h-4 rounded-full bg-[#facc15] text-slate-950 flex items-center justify-center shrink-0 text-[10px] font-black">
@@ -158,7 +158,7 @@ export default function WhyChooseUsSection() {
                           </span>
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 sm:py-4 sm:px-6 text-xs sm:text-sm font-medium text-slate-500 text-center bg-slate-50/50">
+                      <td className="py-3.5 px-4 sm:py-4 sm:px-6 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 text-center bg-slate-50/50 dark:bg-white/[0.02]">
                         <span className="inline-flex items-center justify-center gap-2">
                           <span>{row.others}</span>
                         </span>

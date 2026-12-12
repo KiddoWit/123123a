@@ -231,13 +231,15 @@ export default function PricingSection() {
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <h2
               id="pricing-heading"
-              className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-[1.1]"
+              className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 dark:text-white tracking-tight leading-[1.1]"
             >
               Choose the perfect plan
               <br />
-              <span className="text-[#eab308]">for your community</span>
+              <span className="text-[#eab308] dark:text-[#facc15]">
+                for your community
+              </span>
             </h2>
-            <p className="mt-3 text-slate-600 text-sm sm:text-base font-medium">
+            <p className="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base font-medium">
               {activeCategory.seriesTitle} — {activeCategory.seriesSubtitle}
             </p>
           </div>
@@ -246,7 +248,7 @@ export default function PricingSection() {
         {/* Centered Segmented Category Pill Bar */}
         <Reveal delay={70}>
           <div className="flex flex-col items-center gap-4 mb-6 sm:mb-8">
-            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 bg-white border border-yellow-200 rounded-2xl p-1.5 shadow-xs">
+            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 bg-white dark:bg-[#12161f] border border-yellow-200 dark:border-slate-800 rounded-2xl p-1.5 shadow-xs">
               {categories.map((cat) => {
                 const Icon = categoryIcons[cat.id];
                 const isActive = cat.id === activeCategoryId;
@@ -258,7 +260,7 @@ export default function PricingSection() {
                     className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all duration-200 cursor-pointer ${
                       isActive
                         ? "bg-[#facc15] text-slate-950 shadow-sm"
-                        : "text-slate-600 hover:text-slate-950 hover:bg-[#fefce8]"
+                        : "text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-[#fefce8] dark:hover:bg-white/5"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -267,7 +269,7 @@ export default function PricingSection() {
                       className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
                         isActive
                           ? "bg-slate-950 text-[#facc15]"
-                          : "bg-yellow-50 text-[#a16207]"
+                          : "bg-yellow-50 dark:bg-yellow-500/10 text-[#a16207] dark:text-[#facc15]"
                       }`}
                     >
                       {formatPrice(cat.rateInrPerGb)}/GB
@@ -281,7 +283,7 @@ export default function PricingSection() {
             <div
               role="group"
               aria-label="Currency selector"
-              className="inline-flex flex-wrap items-center justify-center gap-1 bg-white border border-yellow-200/90 rounded-xl p-1 shadow-2xs"
+              className="inline-flex flex-wrap items-center justify-center gap-1 bg-white dark:bg-[#12161f] border border-yellow-200/90 dark:border-slate-800 rounded-xl p-1 shadow-2xs"
             >
               {CURRENCIES.map((c) => {
                 const active = c.code === currency.code;
@@ -292,11 +294,11 @@ export default function PricingSection() {
                     onClick={() => setCurrencyCode(c.code as CurrencyCode)}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-black transition-all cursor-pointer ${
                       active
-                        ? "bg-slate-950 text-[#facc15]"
-                        : "text-slate-600 hover:bg-[#fefce8] hover:text-slate-950"
+                        ? "bg-slate-950 dark:bg-[#facc15] text-[#facc15] dark:text-slate-950"
+                        : "text-slate-600 dark:text-slate-300 hover:bg-[#fefce8] dark:hover:bg-white/5 hover:text-slate-950 dark:hover:text-white"
                     }`}
                   >
-                    {c.symbol} {c.code}
+                    {c.symbol.trim()} {c.code}
                   </button>
                 );
               })}
@@ -316,8 +318,8 @@ export default function PricingSection() {
                   onClick={() => setActiveLocationId(loc.id)}
                   className={`flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 ${
                     isSelected
-                      ? "bg-[#FEFCE8] border-2 border-[#eab308] shadow-xs"
-                      : "bg-white border-yellow-200/80 hover:border-yellow-400"
+                      ? "bg-[#FEFCE8] dark:bg-yellow-500/10 border-2 border-[#eab308] shadow-xs"
+                      : "bg-white dark:bg-[#12161f] border-yellow-200/80 dark:border-slate-800 hover:border-yellow-400"
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -328,15 +330,15 @@ export default function PricingSection() {
                       {loc.flag}
                     </span>
                     <div className="min-w-0">
-                      <p className="text-sm font-black text-slate-950 leading-tight">
+                      <p className="text-sm font-black text-slate-950 dark:text-white leading-tight">
                         {loc.name}
                       </p>
-                      <p className="text-[11px] font-semibold text-slate-500 truncate mt-0.5">
+                      <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate mt-0.5">
                         {loc.cpuSpec}
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-[#a16207] bg-[#fef9c3] px-2 py-0.5 rounded-full shrink-0">
+                  <span className="text-[10px] font-bold text-[#a16207] dark:text-[#facc15] bg-[#fef9c3] dark:bg-yellow-500/15 px-2 py-0.5 rounded-full shrink-0">
                     {loc.ping}
                   </span>
                 </button>
@@ -353,10 +355,10 @@ export default function PricingSection() {
           {activeCategory.plans.map((plan) => (
             <div
               key={plan.id}
-              className={`group relative bg-white rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
+              className={`group relative bg-white dark:bg-[#12161f] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
                 plan.popular
-                  ? "border-2 border-[#eab308] shadow-md shadow-yellow-500/10 bg-gradient-to-b from-[#FEFCE8]/70 to-white"
-                  : "border border-yellow-200/90 hover:border-[#eab308] shadow-2xs"
+                  ? "border-2 border-[#eab308] shadow-md shadow-yellow-500/10 bg-gradient-to-b from-[#FEFCE8]/70 to-white dark:from-yellow-500/10 dark:to-[#12161f]"
+                  : "border border-yellow-200/90 dark:border-slate-800 hover:border-[#eab308] dark:hover:border-yellow-400/60 shadow-2xs"
               }`}
             >
               {plan.popular && (
@@ -368,7 +370,7 @@ export default function PricingSection() {
               <div>
                 {/* Card Header: Icon + Name + Location Pill */}
                 <div className="flex items-center gap-3.5 mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-[#fef9c3] border border-[#fde047] text-[#a16207] flex items-center justify-center shrink-0 group-hover:bg-[#facc15] group-hover:text-slate-950 transition-colors">
+                  <div className="w-12 h-12 rounded-xl bg-[#fef9c3] dark:bg-yellow-500/15 border border-[#fde047] dark:border-yellow-500/30 text-[#a16207] dark:text-[#facc15] flex items-center justify-center shrink-0 group-hover:bg-[#facc15] group-hover:text-slate-950 transition-colors">
                     {activeCategory.isVps ? (
                       <Server className="w-6 h-6" />
                     ) : (
@@ -376,13 +378,13 @@ export default function PricingSection() {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-base sm:text-lg font-black text-slate-950 leading-tight truncate">
+                    <h3 className="text-base sm:text-lg font-black text-slate-950 dark:text-white leading-tight truncate">
                       {plan.code}{" "}
-                      <span className="text-[#a16207] font-extrabold text-xs sm:text-sm">
+                      <span className="text-[#a16207] dark:text-[#facc15] font-extrabold text-xs sm:text-sm">
                         | {plan.tier}
                       </span>
                     </h3>
-                    <div className="inline-flex items-center gap-1.5 mt-1 px-2 py-0.5 rounded-md bg-[#fefce8] border border-yellow-200 text-[11px] font-bold text-slate-700">
+                    <div className="inline-flex items-center gap-1.5 mt-1 px-2 py-0.5 rounded-md bg-[#fefce8] dark:bg-white/5 border border-yellow-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-300">
                       <span aria-hidden="true">{activeLocation.flag}</span>
                       <span>{activeLocation.name}</span>
                     </div>
@@ -390,21 +392,21 @@ export default function PricingSection() {
                 </div>
 
                 {/* Spec Rows with Icons */}
-                <ul className="space-y-2.5 text-xs sm:text-[13px] font-semibold text-slate-700 mb-6">
+                <ul className="space-y-2.5 text-xs sm:text-[13px] font-semibold text-slate-700 dark:text-slate-300 mb-6">
                   <li className="flex items-center gap-2.5">
-                    <MemoryStick className="w-4 h-4 text-[#ca8a04] shrink-0" />
+                    <MemoryStick className="w-4 h-4 text-[#ca8a04] dark:text-[#facc15] shrink-0" />
                     <span>{plan.ram}</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Cpu className="w-4 h-4 text-[#ca8a04] shrink-0" />
+                    <Cpu className="w-4 h-4 text-[#ca8a04] dark:text-[#facc15] shrink-0" />
                     <span>{plan.cpu}</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <HardDrive className="w-4 h-4 text-[#ca8a04] shrink-0" />
+                    <HardDrive className="w-4 h-4 text-[#ca8a04] dark:text-[#facc15] shrink-0" />
                     <span>{plan.storage}</span>
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Shield className="w-4 h-4 text-[#ca8a04] shrink-0" />
+                    <Shield className="w-4 h-4 text-[#ca8a04] dark:text-[#facc15] shrink-0" />
                     <span>
                       {plan.protection} • {plan.network}
                     </span>
@@ -415,7 +417,7 @@ export default function PricingSection() {
               {/* Price + Order Now CTA */}
               <div>
                 <div className="flex items-baseline gap-1.5 mb-4">
-                  <span className="text-2xl sm:text-3xl font-black text-[#ca8a04] tracking-tight">
+                  <span className="text-2xl sm:text-3xl font-black text-[#ca8a04] dark:text-[#facc15] tracking-tight">
                     {formatPrice(plan.priceInr)}
                   </span>
                   <span className="text-xs font-semibold text-slate-400">
@@ -439,15 +441,15 @@ export default function PricingSection() {
 
         {/* Included Features Strip */}
         <Reveal delay={160}>
-          <div className="mt-8 sm:mt-10 bg-[#FEFCE8] border border-[#fde68a] rounded-2xl sm:rounded-3xl p-5 sm:p-7">
-            <p className="text-xs font-black uppercase tracking-wider text-[#a16207] mb-3.5 text-center sm:text-left">
+          <div className="mt-8 sm:mt-10 bg-[#FEFCE8] dark:bg-[#12161f] border border-[#fde68a] dark:border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-7">
+            <p className="text-xs font-black uppercase tracking-wider text-[#a16207] dark:text-[#facc15] mb-3.5 text-center sm:text-left">
               Included with every {activeCategory.tabLabel} plan
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
               {activeCategory.includedFeatures.map((feat) => (
                 <div
                   key={feat}
-                  className="flex items-center gap-2 text-xs font-semibold text-slate-800"
+                  className="flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-300"
                 >
                   <span className="w-4 h-4 rounded-full bg-[#facc15] text-slate-950 flex items-center justify-center shrink-0">
                     <Check className="w-2.5 h-2.5 stroke-[3]" />

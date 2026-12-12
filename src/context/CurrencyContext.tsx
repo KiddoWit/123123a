@@ -8,7 +8,7 @@ import {
   ReactNode,
 } from "react";
 
-export type CurrencyCode = "INR" | "USD" | "EUR" | "GBP" | "BDT";
+export type CurrencyCode = "INR" | "USD" | "EUR" | "GBP" | "BDT" | "PKR";
 
 export interface CurrencyConfig {
   code: CurrencyCode;
@@ -25,6 +25,7 @@ export const CURRENCIES: CurrencyConfig[] = [
   { code: "EUR", symbol: "€", label: "EUR (€)", rateFromInr: 1 / 92, decimals: 2 },
   { code: "GBP", symbol: "£", label: "GBP (£)", rateFromInr: 1 / 108, decimals: 2 },
   { code: "BDT", symbol: "৳", label: "BDT (৳)", rateFromInr: 1.42, decimals: 0 },
+  { code: "PKR", symbol: "Rs ", label: "PKR (Rs)", rateFromInr: 3.28, decimals: 0 },
 ];
 
 interface CurrencyContextValue {
@@ -50,7 +51,8 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
       saved === "USD" ||
       saved === "EUR" ||
       saved === "GBP" ||
-      saved === "BDT"
+      saved === "BDT" ||
+      saved === "PKR"
     ) {
       setCode(saved);
     }
