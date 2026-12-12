@@ -1,4 +1,10 @@
+"use client";
+
+import { useVisitorCountry } from "@/hooks/useVisitorCountry";
+
 export default function HeroSection() {
+  const country = useVisitorCountry();
+
   return (
     <section
       aria-labelledby="hero-heading"
@@ -9,41 +15,69 @@ export default function HeroSection() {
           {/* Left Column */}
           <div className="w-full lg:w-[54%] max-w-2xl flex flex-col items-start">
             {/* Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fef9c3] border border-[#fde047] mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#eab308] animate-pulse shrink-0" />
+            <div
+              className="animate-hero-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fef9c3] border border-[#fde047] mb-6"
+              style={{ animationDelay: "0ms" }}
+            >
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#eab308] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#eab308]" />
+              </span>
               <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#a16207]">
-                LOW LATENCY HIGH PERFORMANCE INDIAN SERVERS
+                {country
+                  ? `LOW LATENCY HIGH PERFORMANCE SERVERS FOR ${country.toUpperCase()}`
+                  : "LOW LATENCY HIGH PERFORMANCE GLOBAL SERVERS"}
               </span>
             </div>
 
             {/* Hero H1 */}
             <h1
               id="hero-heading"
-              className="text-[clamp(2.25rem,6vw,3.5rem)] lg:text-[clamp(2.85rem,4.1vw,4.5rem)] font-black text-slate-950 tracking-[-0.03em] leading-[1.06] mb-5"
+              className="animate-hero-in text-[clamp(2.25rem,6vw,3.5rem)] lg:text-[clamp(2.85rem,4.1vw,4.5rem)] font-black text-slate-950 tracking-[-0.03em] leading-[1.06] mb-5"
+              style={{ animationDelay: "90ms" }}
             >
               Ultimate
               <br />
               Minecraft &amp; VPS
               <br />
-              Hosting in{" "}
-              <span className="text-[#eab308] drop-shadow-[0_1px_0_rgba(161,98,7,0.2)]">
-                India
-              </span>
+              {country ? (
+                <>
+                  Hosting in{" "}
+                  <span
+                    key={country}
+                    className="inline-block text-[#eab308] drop-shadow-[0_1px_0_rgba(161,98,7,0.2)] animate-panel-pop"
+                  >
+                    {country}
+                  </span>
+                </>
+              ) : (
+                <>
+                  Hosting{" "}
+                  <span className="text-[#eab308] drop-shadow-[0_1px_0_rgba(161,98,7,0.2)]">
+                    Worldwide
+                  </span>
+                </>
+              )}
             </h1>
 
             {/* Subtitle */}
-            <p className="text-slate-600 text-sm sm:text-base lg:text-[17px] font-medium leading-relaxed max-w-xl mb-8">
-              Experience ultra-low ping Indian servers with advanced DDoS
-              protection. Powered by AMD High-Performance CPUs, KVM
-              virtualization, NVMe SSD storage, and 1Gbps ports — starting at
-              just ₹50/month.
+            <p
+              className="animate-hero-in text-slate-600 text-sm sm:text-base lg:text-[17px] font-medium leading-relaxed max-w-xl mb-8"
+              style={{ animationDelay: "180ms" }}
+            >
+              Experience ultra-low ping servers with advanced DDoS protection.
+              Powered by AMD High-Performance CPUs, KVM virtualization, NVMe SSD
+              storage, and 1Gbps ports — starting at just ₹50/month.
             </p>
 
             {/* CTA Buttons */}
-            <div className="hero-buttons flex flex-wrap items-center gap-3.5 mb-10">
+            <div
+              className="animate-hero-in hero-buttons flex flex-wrap items-center gap-3.5 mb-10"
+              style={{ animationDelay: "260ms" }}
+            >
               <a
                 href="#pricing"
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#facc15] hover:bg-[#eab308] text-slate-950 font-black text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all border border-yellow-400"
+                className="btn-shimmer inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#facc15] hover:bg-[#eab308] text-slate-950 font-black text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all border border-yellow-400"
               >
                 View Plans
               </a>
@@ -58,8 +92,11 @@ export default function HeroSection() {
             </div>
 
             {/* Stats Row */}
-            <div className="w-full max-w-lg grid grid-cols-3 gap-4 sm:gap-8 border-t border-yellow-200/80 pt-5">
-              <div>
+            <div
+              className="animate-hero-in w-full max-w-lg grid grid-cols-3 gap-4 sm:gap-8 border-t border-yellow-200/80 pt-5"
+              style={{ animationDelay: "340ms" }}
+            >
+              <div className="transition-transform duration-300 hover:-translate-y-0.5">
                 <p className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
                   1Gbps
                 </p>
@@ -67,7 +104,7 @@ export default function HeroSection() {
                   NETWORK PORT
                 </p>
               </div>
-              <div>
+              <div className="transition-transform duration-300 hover:-translate-y-0.5">
                 <p className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
                   99.9%
                 </p>
@@ -75,7 +112,7 @@ export default function HeroSection() {
                   UPTIME
                 </p>
               </div>
-              <div>
+              <div className="transition-transform duration-300 hover:-translate-y-0.5">
                 <p className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
                   Always
                 </p>
@@ -87,20 +124,23 @@ export default function HeroSection() {
           </div>
 
           {/* Right Column Illustration */}
-          <div className="w-full lg:w-[46%] flex items-center justify-center relative">
+          <div
+            className="animate-hero-in w-full lg:w-[46%] flex items-center justify-center relative"
+            style={{ animationDelay: "160ms" }}
+          >
             <div className="relative w-full max-w-[440px] lg:max-w-[500px] aspect-square flex items-center justify-center">
               {/* Soft Yellow Radial Glow */}
               <div
                 aria-hidden="true"
                 className="absolute inset-4 bg-gradient-to-br from-yellow-300/45 to-amber-200/20 rounded-full blur-3xl pointer-events-none animate-glow-float"
               />
-              <div className="relative z-10 w-full h-full flex items-center justify-center transition-transform duration-500 hover:scale-105">
+              <div className="relative z-10 w-full h-full flex items-center justify-center animate-float-hero">
                 <img
                   src="/server-illustration-yellow.jpg"
-                  alt="MaggiEHost high-performance Indian Minecraft and VPS server cluster"
+                  alt="MaggiEHost high-performance Minecraft and VPS server cluster"
                   width={500}
                   height={500}
-                  className="w-full h-full object-contain rounded-3xl mix-blend-multiply select-none"
+                  className="w-full h-full object-contain rounded-3xl mix-blend-multiply select-none transition-transform duration-500 hover:scale-105"
                 />
               </div>
             </div>

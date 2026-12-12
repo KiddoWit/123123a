@@ -19,23 +19,23 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title:
-    "#1 Minecraft & VPS Hosting in India | Low Latency | NVMe SSD — MaggiEHost",
+    "MaggiEHost | High-Performance Minecraft & KVM VPS Hosting Worldwide",
   description:
-    "India's leading Minecraft & KVM VPS hosting with ultra-low latency, AMD High-Performance CPUs, NVMe SSD, 1Gbps ports, and DDoS protection. Budget VPS from ₹50/mo and Minecraft hosting from ₹60/mo. Pay with UPI, PhonePe, GPay, or Paytm.",
+    "High-performance Minecraft & KVM VPS hosting with ultra-low latency, AMD High-Performance CPUs, NVMe SSD, 1Gbps ports, and advanced DDoS protection. Budget VPS from ₹50/mo and Minecraft hosting from ₹60/mo.",
   authors: [{ name: "MaggiEHost" }],
   openGraph: {
-    title: "#1 Minecraft & VPS Hosting in India — MaggiEHost",
+    title: "MaggiEHost — High-Performance Minecraft & KVM VPS Hosting",
     description:
-      "AMD Power Series Minecraft hosting (₹40/GB), Budget Core (₹30/GB), KVM Budget VPS (₹50/GB), and Premium VPS (₹70/GB). Built for Indian gamers and developers.",
+      "AMD Power Series Minecraft hosting (₹40/GB), Budget Core (₹30/GB), KVM Budget VPS (₹50/GB), and Premium VPS (₹70/GB). Built for gamers and developers worldwide.",
     type: "website",
-    locale: "en_IN",
+    locale: "en_US",
     siteName: "MaggiEHost",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MaggiEHost — #1 Minecraft & VPS Hosting in India",
+    title: "MaggiEHost — Minecraft & KVM VPS Hosting Worldwide",
     description:
-      "Low-latency Indian Minecraft & KVM VPS servers with NVMe SSD and DDoS protection. Starting at ₹50/mo.",
+      "Low-latency global Minecraft & KVM VPS servers with NVMe SSD and DDoS protection. Starting at ₹50/mo.",
   },
 };
 

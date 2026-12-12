@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Cpu, Server, Zap, Shield } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 type CategoryId = "mc-premium" | "mc-budget" | "vps-premium" | "vps-budget";
 
@@ -190,246 +191,260 @@ export default function PricingSection() {
     >
       <div className="w-full max-w-[1536px] mx-auto">
         {/* Header Row */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
-          <div>
-            <div className="inline-flex items-center gap-2 mb-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#eab308]" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#a16207]">
-                Indian Minecraft &amp; KVM VPS Hosting
-              </span>
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
+            <div>
+              <div className="inline-flex items-center gap-2 mb-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#eab308]" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#a16207]">
+                  Minecraft &amp; KVM VPS Hosting
+                </span>
+              </div>
+              <h2
+                id="pricing-heading"
+                className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight"
+              >
+                Our Pricing Plans
+              </h2>
             </div>
-            <h2
-              id="pricing-heading"
-              className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight"
-            >
-              Our Pricing Plans
-            </h2>
+            <p className="text-slate-600 font-medium text-sm max-w-md leading-relaxed">
+              Transparent pricing with zero hidden fees. Switch between
+              Minecraft Premium, Minecraft Budget, Premium VPS, and Budget VPS
+              below.
+            </p>
           </div>
-          <p className="text-slate-600 font-medium text-sm max-w-md leading-relaxed">
-            Transparent INR pricing with zero hidden fees. Switch between
-            Minecraft Premium, Minecraft Budget, Premium VPS, and Budget VPS
-            below.
-          </p>
-        </div>
+        </Reveal>
 
         {/* Category Switcher Tabs */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6 sm:mb-8">
-          {categories.map((cat) => {
-            const Icon = categoryIcons[cat.id];
-            const isActive = cat.id === activeCategoryId;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setActiveCategoryId(cat.id)}
-                className={`flex items-center justify-between gap-2 px-3.5 py-3 sm:px-5 sm:py-4 rounded-2xl border text-left transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-[#facc15] border-[#eab308] text-slate-950 shadow-sm"
-                    : "bg-white border-yellow-200/90 hover:border-yellow-400 text-slate-800 hover:bg-[#fefce8]"
-                }`}
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div
-                    className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                      isActive
-                        ? "bg-slate-950 text-[#facc15]"
-                        : "bg-[#fef9c3] text-[#a16207]"
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-black truncate">
-                      {cat.tabLabel}
-                    </p>
-                    <p
-                      className={`text-[10px] sm:text-[11px] font-bold ${
-                        isActive ? "text-slate-800" : "text-slate-500"
-                      }`}
-                    >
-                      {cat.plans.length} Plans • {cat.rateBadge}
-                    </p>
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Series Banner */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#fef9c3] border border-[#fde047] rounded-2xl px-4 py-3 sm:px-6 sm:py-3.5 mb-6">
-          <div>
-            <p className="text-xs sm:text-sm font-black tracking-wide text-slate-950 uppercase">
-              {activeCategory.seriesTitle}
-            </p>
-            <p className="text-xs font-semibold text-[#854d0e]">
-              {activeCategory.seriesSubtitle}
-            </p>
-          </div>
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-slate-950 text-[#facc15] text-xs font-black uppercase tracking-wider">
-            {activeCategory.rateBadge} OF RAM
-          </span>
-        </div>
-
-        {/* Master-Detail Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-8 items-start">
-          {/* Plan Selector List */}
-          <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-col gap-2 sm:gap-2.5 max-h-[620px] lg:overflow-y-auto lg:pr-1">
-            {activeCategory.plans.map((plan) => {
-              const isSelected = plan.id === selectedPlan.id;
+        <Reveal delay={80}>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6 sm:mb-8">
+            {categories.map((cat) => {
+              const Icon = categoryIcons[cat.id];
+              const isActive = cat.id === activeCategoryId;
               return (
                 <button
-                  key={plan.id}
+                  key={cat.id}
                   type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => handleSelectPlan(plan.id)}
-                  className={`relative w-full flex flex-col lg:flex-row items-center lg:justify-between gap-1 lg:gap-2 px-3 py-3 lg:px-4 lg:py-3.5 rounded-xl lg:rounded-2xl text-center lg:text-left transition-all duration-200 cursor-pointer ${
-                    isSelected
-                      ? "bg-[#fef9c3] border-2 border-[#eab308] shadow-xs"
-                      : "bg-white border border-yellow-200/80 hover:border-yellow-400 hover:bg-[#fefce8]/70"
+                  onClick={() => setActiveCategoryId(cat.id)}
+                  className={`flex items-center justify-between gap-2 px-3.5 py-3 sm:px-5 sm:py-4 rounded-2xl border text-left transition-all duration-300 cursor-pointer hover:-translate-y-0.5 active:scale-[0.98] ${
+                    isActive
+                      ? "bg-[#facc15] border-[#eab308] text-slate-950 shadow-md shadow-yellow-500/15"
+                      : "bg-white border-yellow-200/90 hover:border-yellow-400 text-slate-800 hover:bg-[#fefce8]"
                   }`}
                 >
-                  <div className="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-2">
-                    <span
-                      className={`text-xs sm:text-sm font-black leading-tight ${
-                        isSelected ? "text-slate-950" : "text-slate-800"
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
+                        isActive
+                          ? "bg-slate-950 text-[#facc15]"
+                          : "bg-[#fef9c3] text-[#a16207]"
                       }`}
                     >
-                      {plan.code}
-                      <span className="hidden sm:inline text-slate-400 font-semibold mx-1">
-                        |
-                      </span>
-                      <span className="block sm:inline text-[11px] sm:text-xs font-bold text-[#a16207]">
-                        {plan.tier}
-                      </span>
-                    </span>
-                    {plan.popular && (
-                      <span className="hidden lg:inline-block text-[10px] font-black uppercase tracking-wider bg-[#facc15] text-slate-950 px-2 py-0.5 rounded-full border border-yellow-400">
-                        Popular
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex items-baseline gap-1">
-                    <span
-                      className={`text-sm sm:text-base font-black ${
-                        isSelected ? "text-[#a16207]" : "text-slate-700"
-                      }`}
-                    >
-                      {plan.price}
-                    </span>
-                    <span className="hidden lg:inline text-xs text-slate-400 font-medium">
-                      /mo
-                    </span>
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs sm:text-sm font-black truncate">
+                        {cat.tabLabel}
+                      </p>
+                      <p
+                        className={`text-[10px] sm:text-[11px] font-bold ${
+                          isActive ? "text-slate-800" : "text-slate-500"
+                        }`}
+                      >
+                        {cat.plans.length} Plans • {cat.rateBadge}
+                      </p>
+                    </div>
                   </div>
                 </button>
               );
             })}
           </div>
+        </Reveal>
 
-          {/* Selected Plan Detail Panel */}
-          <div className="lg:col-span-7 lg:sticky lg:top-24">
-            <div className="bg-white lg:bg-[#FEFCE8] border border-[#fde047] rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-10 shadow-xs flex flex-col justify-between relative overflow-hidden">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-4">
-                  <div>
-                    <p className="text-[11px] font-black uppercase tracking-wider text-[#a16207] mb-0.5">
-                      {activeCategory.tabLabel}
-                    </p>
-                    <h3 className="text-xl sm:text-3xl font-black text-slate-950">
-                      {selectedPlan.code} | {selectedPlan.tier}
-                    </h3>
-                  </div>
-                  {selectedPlan.popular ? (
-                    <span className="bg-[#facc15] text-slate-950 border border-yellow-400 text-[11px] sm:text-xs font-black px-3 sm:px-3.5 py-1 rounded-full uppercase tracking-wider">
-                      Popular Choice
-                    </span>
-                  ) : (
-                    <span className="bg-white text-[#a16207] border border-[#fde047] text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 rounded-full uppercase tracking-wider">
-                      {activeCategory.rateBadge} Plan
-                    </span>
-                  )}
-                </div>
+        {/* Series Banner */}
+        <Reveal delay={140}>
+          <div
+            key={activeCategory.id}
+            className="animate-panel-pop flex flex-wrap items-center justify-between gap-3 bg-[#fef9c3] border border-[#fde047] rounded-2xl px-4 py-3 sm:px-6 sm:py-3.5 mb-6"
+          >
+            <div>
+              <p className="text-xs sm:text-sm font-black tracking-wide text-slate-950 uppercase">
+                {activeCategory.seriesTitle}
+              </p>
+              <p className="text-xs font-semibold text-[#854d0e]">
+                {activeCategory.seriesSubtitle}
+              </p>
+            </div>
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-slate-950 text-[#facc15] text-xs font-black uppercase tracking-wider">
+              {activeCategory.rateBadge} OF RAM
+            </span>
+          </div>
+        </Reveal>
 
-                {/* Price */}
-                <div className="flex items-baseline gap-1.5 sm:gap-2 my-2 sm:my-4">
-                  <span className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight">
-                    {selectedPlan.price}
-                  </span>
-                  <span className="text-slate-500 font-semibold text-xs sm:text-sm">
-                    /month
-                  </span>
-                </div>
-
-                {/* 4 Spec Cards */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 my-5 sm:my-6">
-                  <div className="bg-[#fefce8] lg:bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl p-3 sm:p-4 text-center">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                      RAM
-                    </p>
-                    <p className="text-sm sm:text-lg font-black text-slate-950">
-                      {selectedPlan.ram}
-                    </p>
-                  </div>
-                  <div className="bg-[#fefce8] lg:bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl p-3 sm:p-4 text-center">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                      CPU
-                    </p>
-                    <p className="text-sm sm:text-lg font-black text-slate-950">
-                      {selectedPlan.cpu}
-                    </p>
-                  </div>
-                  <div className="bg-[#fefce8] lg:bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl p-3 sm:p-4 text-center">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                      Storage
-                    </p>
-                    <p className="text-xs sm:text-sm font-black text-slate-950">
-                      {selectedPlan.storage}
-                    </p>
-                  </div>
-                  <div className="bg-[#fefce8] lg:bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl p-3 sm:p-4 text-center">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                      {selectedPlan.extraLabel}
-                    </p>
-                    <p className="text-xs sm:text-sm font-black text-slate-950">
-                      {selectedPlan.extraValue}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Features Checklist */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 my-5 sm:my-6">
-                  {activeCategory.includedFeatures.map((feat) => (
-                    <div
-                      key={feat}
-                      className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800"
-                    >
-                      <span className="w-4 h-4 rounded-full bg-[#facc15] text-slate-950 flex items-center justify-center shrink-0 text-[10px] font-black">
-                        ✓
+        {/* Master-Detail Grid */}
+        <Reveal delay={180}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-8 items-start">
+            {/* Plan Selector List */}
+            <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-col gap-2 sm:gap-2.5 max-h-[620px] lg:overflow-y-auto lg:pr-1">
+              {activeCategory.plans.map((plan) => {
+                const isSelected = plan.id === selectedPlan.id;
+                return (
+                  <button
+                    key={plan.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => handleSelectPlan(plan.id)}
+                    className={`relative w-full flex flex-col lg:flex-row items-center lg:justify-between gap-1 lg:gap-2 px-3 py-3 lg:px-4 lg:py-3.5 rounded-xl lg:rounded-2xl text-center lg:text-left transition-all duration-200 cursor-pointer active:scale-[0.99] ${
+                      isSelected
+                        ? "bg-[#fef9c3] border-2 border-[#eab308] shadow-xs lg:translate-x-1"
+                        : "bg-white border border-yellow-200/80 hover:border-yellow-400 hover:bg-[#fefce8]/70"
+                    }`}
+                  >
+                    <div className="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-2">
+                      <span
+                        className={`text-xs sm:text-sm font-black leading-tight ${
+                          isSelected ? "text-slate-950" : "text-slate-800"
+                        }`}
+                      >
+                        {plan.code}
+                        <span className="hidden sm:inline text-slate-400 font-semibold mx-1">
+                          |
+                        </span>
+                        <span className="block sm:inline text-[11px] sm:text-xs font-bold text-[#a16207]">
+                          {plan.tier}
+                        </span>
                       </span>
-                      <span>{feat}</span>
+                      {plan.popular && (
+                        <span className="hidden lg:inline-block text-[10px] font-black uppercase tracking-wider bg-[#facc15] text-slate-950 px-2 py-0.5 rounded-full border border-yellow-400">
+                          Popular
+                        </span>
+                      )}
                     </div>
-                  ))}
-                </div>
-              </div>
+                    <div className="flex items-baseline gap-1">
+                      <span
+                        className={`text-sm sm:text-base font-black ${
+                          isSelected ? "text-[#a16207]" : "text-slate-700"
+                        }`}
+                      >
+                        {plan.price}
+                      </span>
+                      <span className="hidden lg:inline text-xs text-slate-400 font-medium">
+                        /mo
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
 
-              {/* Order CTA */}
-              <div className="pt-4 border-t border-[#fde68a]">
-                <a
-                  href="https://discord.gg/yqhd6xwJyC"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3.5 sm:py-4 px-6 sm:px-8 rounded-xl bg-[#facc15] hover:bg-[#eab308] text-slate-950 font-black text-sm sm:text-base text-center block shadow-sm hover:shadow-md transition-all active:scale-[0.99] border border-yellow-400"
-                >
-                  Deploy {selectedPlan.code} — {selectedPlan.price}/mo
-                </a>
-                <p className="text-center text-[11px] sm:text-xs text-slate-600 font-medium mt-3">
-                  Instant Setup • UPI / PhonePe / GPay / Cards • 24/7 Indian
-                  Support
-                </p>
+            {/* Selected Plan Detail Panel */}
+            <div className="lg:col-span-7 lg:sticky lg:top-24">
+              <div
+                key={selectedPlan.id}
+                className="animate-panel-pop bg-white lg:bg-[#FEFCE8] border border-[#fde047] rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-10 shadow-xs flex flex-col justify-between relative overflow-hidden"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-4">
+                    <div>
+                      <p className="text-[11px] font-black uppercase tracking-wider text-[#a16207] mb-0.5">
+                        {activeCategory.tabLabel}
+                      </p>
+                      <h3 className="text-xl sm:text-3xl font-black text-slate-950">
+                        {selectedPlan.code} | {selectedPlan.tier}
+                      </h3>
+                    </div>
+                    {selectedPlan.popular ? (
+                      <span className="bg-[#facc15] text-slate-950 border border-yellow-400 text-[11px] sm:text-xs font-black px-3 sm:px-3.5 py-1 rounded-full uppercase tracking-wider">
+                        Popular Choice
+                      </span>
+                    ) : (
+                      <span className="bg-white text-[#a16207] border border-[#fde047] text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 rounded-full uppercase tracking-wider">
+                        {activeCategory.rateBadge} Plan
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Price */}
+                  <div className="flex items-baseline gap-1.5 sm:gap-2 my-2 sm:my-4">
+                    <span className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight">
+                      {selectedPlan.price}
+                    </span>
+                    <span className="text-slate-500 font-semibold text-xs sm:text-sm">
+                      /month
+                    </span>
+                  </div>
+
+                  {/* 4 Spec Cards */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 my-5 sm:my-6">
+                    <div className="bg-[#fefce8] lg:bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl p-3 sm:p-4 text-center transition-transform duration-200 hover:-translate-y-0.5">
+                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                        RAM
+                      </p>
+                      <p className="text-sm sm:text-lg font-black text-slate-950">
+                        {selectedPlan.ram}
+                      </p>
+                    </div>
+                    <div className="bg-[#fefce8] lg:bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl p-3 sm:p-4 text-center transition-transform duration-200 hover:-translate-y-0.5">
+                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                        CPU
+                      </p>
+                      <p className="text-sm sm:text-lg font-black text-slate-950">
+                        {selectedPlan.cpu}
+                      </p>
+                    </div>
+                    <div className="bg-[#fefce8] lg:bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl p-3 sm:p-4 text-center transition-transform duration-200 hover:-translate-y-0.5">
+                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                        Storage
+                      </p>
+                      <p className="text-xs sm:text-sm font-black text-slate-950">
+                        {selectedPlan.storage}
+                      </p>
+                    </div>
+                    <div className="bg-[#fefce8] lg:bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl p-3 sm:p-4 text-center transition-transform duration-200 hover:-translate-y-0.5">
+                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                        {selectedPlan.extraLabel}
+                      </p>
+                      <p className="text-xs sm:text-sm font-black text-slate-950">
+                        {selectedPlan.extraValue}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Features Checklist */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 my-5 sm:my-6">
+                    {activeCategory.includedFeatures.map((feat) => (
+                      <div
+                        key={feat}
+                        className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800"
+                      >
+                        <span className="w-4 h-4 rounded-full bg-[#facc15] text-slate-950 flex items-center justify-center shrink-0 text-[10px] font-black">
+                          ✓
+                        </span>
+                        <span>{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Order CTA */}
+                <div className="pt-4 border-t border-[#fde68a]">
+                  <a
+                    href="https://discord.gg/yqhd6xwJyC"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-shimmer w-full py-3.5 sm:py-4 px-6 sm:px-8 rounded-xl bg-[#facc15] hover:bg-[#eab308] text-slate-950 font-black text-sm sm:text-base text-center block shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all active:scale-[0.99] border border-yellow-400"
+                  >
+                    Deploy {selectedPlan.code} — {selectedPlan.price}/mo
+                  </a>
+                  <p className="text-center text-[11px] sm:text-xs text-slate-600 font-medium mt-3">
+                    Instant Setup • Global &amp; Local Payments • 24/7 Discord
+                    Support
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

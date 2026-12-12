@@ -1,17 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import Reveal from "@/components/Reveal";
 
 const faqItems = [
   {
     question: "How fast is server deployment after payment?",
     answer:
-      "Our automated provisioning deploys your Minecraft server or KVM VPS within seconds after your payment is confirmed via UPI, PhonePe, Google Pay, Paytm, or card. Login credentials are delivered instantly.",
+      "Once your order is confirmed via our official Discord ticket, your Minecraft server or KVM VPS is deployed rapidly with full panel or root SSH credentials.",
   },
   {
-    question: "Do you support Indian payments like UPI, PhonePe, GPay, and Paytm?",
+    question: "What payment methods do you accept for international & local clients?",
     answer:
-      "Yes! We natively accept UPI, PhonePe, Google Pay (GPay), Paytm, NetBanking, and all Indian RuPay, Visa, and Mastercard debit/credit cards in INR (₹) with zero forex markup.",
+      "We accept both international and local payment methods including PayPal, Crypto, Visa/Mastercard, as well as UPI, PhonePe, Google Pay, and Paytm. Open a ticket in our Discord server to pay with your preferred method.",
   },
   {
     question: "What is the difference between Budget VPS and Premium VPS?",
@@ -19,12 +20,14 @@ const faqItems = [
       "Budget VPS (₹50/GB) is built for affordable everyday hosting with KVM virtualization and NVMe SSDs. Premium VPS (₹70/GB) gives you higher-performance CPU allocation, larger NVMe SSD storage, and priority technical support.",
   },
   {
-    question: "What is the difference between Budget Core and AMD Power Minecraft plans?",
+    question:
+      "What is the difference between Budget Core and AMD Power Minecraft plans?",
     answer:
       "Budget Core (₹30/GB) is great for SMPs and friends on a budget with up to 600% CPU and included DDoS protection. AMD Power Premium Plans (₹40/GB) run on AMD High-Performance CPUs with up to 1200% CPU allocation, advanced DDoS protection, and priority support.",
   },
   {
-    question: "Do all VPS plans come with KVM virtualization and Full Root Access?",
+    question:
+      "Do all VPS plans come with KVM virtualization and Full Root Access?",
     answer:
       "Yes! Every single Budget VPS and Premium VPS plan includes true KVM virtualization, full root SSH access, a 1Gbps network port, and multiple Linux OS templates (Ubuntu, Debian, CentOS, AlmaLinux, etc.).",
   },
@@ -52,22 +55,24 @@ export default function FaqSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Sticky Heading */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#eab308]" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#a16207]">
-                FAQ &amp; Assistance
-              </span>
-            </div>
-            <h2
-              id="faq-heading"
-              className="text-4xl sm:text-5xl font-black text-slate-950 tracking-tight mb-4"
-            >
-              Got Questions?
-            </h2>
-            <p className="text-slate-600 font-medium text-sm leading-relaxed max-w-sm">
-              Everything you need to know about MaggiEHost Minecraft hosting,
-              KVM VPS servers, Indian low-latency routing, and UPI payments.
-            </p>
+            <Reveal>
+              <div className="inline-flex items-center gap-2 mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#eab308]" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#a16207]">
+                  FAQ &amp; Assistance
+                </span>
+              </div>
+              <h2
+                id="faq-heading"
+                className="text-4xl sm:text-5xl font-black text-slate-950 tracking-tight mb-4"
+              >
+                Got Questions?
+              </h2>
+              <p className="text-slate-600 font-medium text-sm leading-relaxed max-w-sm">
+                Everything you need to know about MaggiEHost Minecraft hosting,
+                KVM VPS servers, global performance, and supported payments.
+              </p>
+            </Reveal>
           </div>
 
           {/* Right Accordion */}
@@ -76,63 +81,64 @@ export default function FaqSection() {
               {faqItems.map((item, idx) => {
                 const isOpen = openIndex === idx;
                 return (
-                  <article
-                    key={item.question}
-                    className={`bg-white border rounded-2xl overflow-hidden transition-all duration-300 ${
-                      isOpen
-                        ? "border-[#eab308] shadow-xs ring-1 ring-[#facc15]/30"
-                        : "border-yellow-200/80 hover:border-yellow-300"
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => toggleIndex(idx)}
-                      aria-expanded={isOpen}
-                      className="w-full p-5 sm:p-6 text-left font-bold flex justify-between items-center focus:outline-none group cursor-pointer"
-                    >
-                      <span
-                        className={`text-sm sm:text-base transition-colors ${
-                          isOpen
-                            ? "text-slate-950 font-black"
-                            : "text-slate-800 group-hover:text-slate-950"
-                        }`}
-                      >
-                        {item.question}
-                      </span>
-                      <span
-                        className={`flex-shrink-0 ml-4 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
-                          isOpen
-                            ? "bg-[#facc15] text-slate-950 rotate-180"
-                            : "bg-yellow-50 text-slate-600 group-hover:bg-yellow-100"
-                        }`}
-                      >
-                        <svg
-                          className="w-3.5 h-3.5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2.5}
-                            d="M19 9l-7 7-7-7"
-                          />
-                        </svg>
-                      </span>
-                    </button>
-
-                    <div
-                      className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                        isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                  <Reveal key={item.question} delay={idx * 60}>
+                    <article
+                      className={`bg-white border rounded-2xl overflow-hidden transition-all duration-300 ${
+                        isOpen
+                          ? "border-[#eab308] shadow-xs ring-1 ring-[#facc15]/30"
+                          : "border-yellow-200/80 hover:border-yellow-300"
                       }`}
                     >
-                      <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-slate-700 text-xs sm:text-sm leading-relaxed font-medium bg-[#FEFCE8] border-t border-yellow-100 pt-4">
-                        {item.answer}
+                      <button
+                        type="button"
+                        onClick={() => toggleIndex(idx)}
+                        aria-expanded={isOpen}
+                        className="w-full p-5 sm:p-6 text-left font-bold flex justify-between items-center focus:outline-none group cursor-pointer"
+                      >
+                        <span
+                          className={`text-sm sm:text-base transition-colors ${
+                            isOpen
+                              ? "text-slate-950 font-black"
+                              : "text-slate-800 group-hover:text-slate-950"
+                          }`}
+                        >
+                          {item.question}
+                        </span>
+                        <span
+                          className={`flex-shrink-0 ml-4 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
+                            isOpen
+                              ? "bg-[#facc15] text-slate-950 rotate-180"
+                              : "bg-yellow-50 text-slate-600 group-hover:bg-yellow-100"
+                          }`}
+                        >
+                          <svg
+                            className="w-3.5 h-3.5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2.5}
+                              d="M19 9l-7 7-7-7"
+                            />
+                          </svg>
+                        </span>
+                      </button>
+
+                      <div
+                        className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                          isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                        }`}
+                      >
+                        <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-slate-700 text-xs sm:text-sm leading-relaxed font-medium bg-[#FEFCE8] border-t border-yellow-100 pt-4">
+                          {item.answer}
+                        </div>
                       </div>
-                    </div>
-                  </article>
+                    </article>
+                  </Reveal>
                 );
               })}
             </div>

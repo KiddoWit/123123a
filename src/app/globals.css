@@ -74,10 +74,95 @@ body {
     transform: translateY(0px) scale(1);
   }
   50% {
-    transform: translateY(-10px) scale(1.03);
+    transform: translateY(-12px) scale(1.04);
+  }
+}
+
+@keyframes float-hero {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes hero-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panel-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
   }
 }
 
 .animate-glow-float {
   animation: glow-float 6s ease-in-out infinite;
+}
+
+.animate-float-hero {
+  animation: float-hero 5s ease-in-out infinite;
+}
+
+.animate-hero-in {
+  animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-panel-pop {
+  animation: panel-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmer-sweep 0.75s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-glow-float,
+  .animate-float-hero,
+  .animate-hero-in,
+  .animate-panel-pop {
+    animation: none !important;
+  }
 }
