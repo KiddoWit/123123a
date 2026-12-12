@@ -1,7 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Cpu, Server, Zap, Shield } from "lucide-react";
+import {
+  Cpu,
+  Server,
+  Zap,
+  Shield,
+  HardDrive,
+  MemoryStick,
+  ChevronRight,
+  Check,
+  Box,
+} from "lucide-react";
 import Reveal from "@/components/Reveal";
 import {
   CURRENCIES,
@@ -9,7 +19,8 @@ import {
   useCurrency,
 } from "@/context/CurrencyContext";
 
-type CategoryId = "mc-premium" | "mc-budget" | "vps-premium" | "vps-budget";
+type CategoryId = "mc-budget" | "mc-premium" | "vps-budget" | "vps-premium";
+type LocationId = "india" | "singapore" | "germany";
 
 interface PlanItem {
   id: string;
@@ -19,8 +30,7 @@ interface PlanItem {
   ram: string;
   storage: string;
   network: string;
-  extraLabel: string;
-  extraValue: string;
+  protection: string;
   priceInr: number;
   popular?: boolean;
 }
@@ -31,51 +41,53 @@ interface PlanCategory {
   rateInrPerGb: number;
   seriesTitle: string;
   seriesSubtitle: string;
-  defaultPlanId: string;
+  isVps: boolean;
   includedFeatures: string[];
   plans: PlanItem[];
 }
 
-const categories: PlanCategory[] = [
+interface ServerLocation {
+  id: LocationId;
+  name: string;
+  flag: string;
+  cpuSpec: string;
+  ping: string;
+}
+
+const DISCORD_URL = "https://discord.gg/yqhd6xwJyC";
+
+const locations: ServerLocation[] = [
   {
-    id: "mc-premium",
-    tabLabel: "Minecraft Premium",
-    rateInrPerGb: 40,
-    seriesTitle: "MAGGIE HOST | PREMIUM PLANS",
-    seriesSubtitle: "AMD POWER SERIES — Built Different.",
-    defaultPlanId: "premium-8",
-    includedFeatures: [
-      "AMD High-Performance CPU",
-      "High CPU Allocation",
-      "Premium NVMe SSD Storage",
-      "1Gbps Network Port",
-      "Advanced DDoS Protection",
-      "Full SFTP Access",
-      "Instant Server Deployment",
-      "Priority Technical Support",
-      "Flexible Plan Upgrades",
-    ],
-    plans: [
-      { id: "premium-2", code: "PREMIUM-2", tier: "IGNITE", cpu: "100%", ram: "2GB", storage: "10GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Advanced", priceInr: 80 },
-      { id: "premium-4", code: "PREMIUM-4", tier: "BOOST", cpu: "200%", ram: "4GB", storage: "20GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Advanced", priceInr: 160 },
-      { id: "premium-6", code: "PREMIUM-6", tier: "FURY", cpu: "300%", ram: "6GB", storage: "30GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Advanced", priceInr: 240 },
-      { id: "premium-8", code: "PREMIUM-8", tier: "POPULAR", cpu: "400%", ram: "8GB", storage: "40GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Advanced", priceInr: 320, popular: true },
-      { id: "premium-10", code: "PREMIUM-10", tier: "OVERDRIVE", cpu: "500%", ram: "10GB", storage: "50GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Advanced", priceInr: 400 },
-      { id: "premium-12", code: "PREMIUM-12", tier: "BEAST", cpu: "600%", ram: "12GB", storage: "60GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Advanced", priceInr: 480 },
-      { id: "premium-16", code: "PREMIUM-16", tier: "ELITE", cpu: "700%", ram: "16GB", storage: "70GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Advanced", priceInr: 640 },
-      { id: "premium-24", code: "PREMIUM-24", tier: "TITAN", cpu: "800%", ram: "24GB", storage: "80GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Advanced", priceInr: 960 },
-      { id: "premium-32", code: "PREMIUM-32", tier: "APEX", cpu: "1000%", ram: "32GB", storage: "100GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Advanced", priceInr: 1280 },
-      { id: "premium-48", code: "PREMIUM-48", tier: "OVERLORD", cpu: "1100%", ram: "48GB", storage: "110GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Advanced", priceInr: 1920 },
-      { id: "premium-64", code: "PREMIUM-64", tier: "GOD MODE", cpu: "1200%", ram: "64GB", storage: "120GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Advanced", priceInr: 2560 },
-    ],
+    id: "india",
+    name: "India",
+    flag: "🇮🇳",
+    cpuSpec: "AMD Power • NVMe",
+    ping: "~12ms",
   },
   {
+    id: "singapore",
+    name: "Singapore",
+    flag: "🇸🇬",
+    cpuSpec: "AMD Power • NVMe",
+    ping: "~35ms",
+  },
+  {
+    id: "germany",
+    name: "Germany",
+    flag: "🇩🇪",
+    cpuSpec: "AMD Power • NVMe",
+    ping: "~40ms EU",
+  },
+];
+
+const categories: PlanCategory[] = [
+  {
     id: "mc-budget",
-    tabLabel: "Minecraft Budget",
+    tabLabel: "Budget MC",
     rateInrPerGb: 30,
     seriesTitle: "MAGGIE HOST | BUDGET CORE SERIES",
     seriesSubtitle: "Powerful. Affordable. Built for Minecraft.",
-    defaultPlanId: "budget-8",
+    isVps: false,
     includedFeatures: [
       "High-Performance CPU Allocation",
       "NVMe SSD Storage",
@@ -88,17 +100,75 @@ const categories: PlanCategory[] = [
       "Flexible Plan Upgrades",
     ],
     plans: [
-      { id: "budget-2", code: "BUDGET-2", tier: "STARTER", cpu: "100%", ram: "2GB", storage: "10GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Included", priceInr: 60 },
-      { id: "budget-4", code: "BUDGET-4", tier: "BASIC", cpu: "150%", ram: "4GB", storage: "20GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Included", priceInr: 120 },
-      { id: "budget-6", code: "BUDGET-6", tier: "GROWTH", cpu: "200%", ram: "6GB", storage: "30GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Included", priceInr: 180 },
-      { id: "budget-8", code: "BUDGET-8", tier: "POPULAR", cpu: "250%", ram: "8GB", storage: "40GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Included", priceInr: 240, popular: true },
-      { id: "budget-10", code: "BUDGET-10", tier: "PERFORMANCE", cpu: "300%", ram: "10GB", storage: "50GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Included", priceInr: 300 },
-      { id: "budget-12", code: "BUDGET-12", tier: "PRO", cpu: "350%", ram: "12GB", storage: "60GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Included", priceInr: 360 },
-      { id: "budget-16", code: "BUDGET-16", tier: "ELITE", cpu: "400%", ram: "16GB", storage: "70GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Included", priceInr: 420 },
-      { id: "budget-24", code: "BUDGET-24", tier: "ULTRA", cpu: "450%", ram: "24GB", storage: "80GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Included", priceInr: 720 },
-      { id: "budget-32", code: "BUDGET-32", tier: "BEAST", cpu: "500%", ram: "32GB", storage: "100GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Included", priceInr: 960 },
-      { id: "budget-48", code: "BUDGET-48", tier: "TITAN", cpu: "550%", ram: "48GB", storage: "110GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Included", priceInr: 1440 },
-      { id: "budget-64", code: "BUDGET-64", tier: "ULTIMATE", cpu: "600%", ram: "64GB", storage: "120GB NVMe SSD", network: "1Gbps", extraLabel: "DDoS Protection", extraValue: "Included", priceInr: 1920 },
+      { id: "budget-2", code: "BUDGET-2", tier: "STARTER", cpu: "100% CPU", ram: "2 GB RAM", storage: "10 GB NVMe SSD", network: "1Gbps", protection: "DDoS Protection Included", priceInr: 60 },
+      { id: "budget-4", code: "BUDGET-4", tier: "BASIC", cpu: "150% CPU", ram: "4 GB RAM", storage: "20 GB NVMe SSD", network: "1Gbps", protection: "DDoS Protection Included", priceInr: 120 },
+      { id: "budget-6", code: "BUDGET-6", tier: "GROWTH", cpu: "200% CPU", ram: "6 GB RAM", storage: "30 GB NVMe SSD", network: "1Gbps", protection: "DDoS Protection Included", priceInr: 180 },
+      { id: "budget-8", code: "BUDGET-8", tier: "POPULAR", cpu: "250% CPU", ram: "8 GB RAM", storage: "40 GB NVMe SSD", network: "1Gbps", protection: "DDoS Protection Included", priceInr: 240, popular: true },
+      { id: "budget-10", code: "BUDGET-10", tier: "PERFORMANCE", cpu: "300% CPU", ram: "10 GB RAM", storage: "50 GB NVMe SSD", network: "1Gbps", protection: "DDoS Protection Included", priceInr: 300 },
+      { id: "budget-12", code: "BUDGET-12", tier: "PRO", cpu: "350% CPU", ram: "12 GB RAM", storage: "60 GB NVMe SSD", network: "1Gbps", protection: "DDoS Protection Included", priceInr: 360 },
+      { id: "budget-16", code: "BUDGET-16", tier: "ELITE", cpu: "400% CPU", ram: "16 GB RAM", storage: "70 GB NVMe SSD", network: "1Gbps", protection: "DDoS Protection Included", priceInr: 420 },
+      { id: "budget-24", code: "BUDGET-24", tier: "ULTRA", cpu: "450% CPU", ram: "24 GB RAM", storage: "80 GB NVMe SSD", network: "1Gbps", protection: "DDoS Protection Included", priceInr: 720 },
+      { id: "budget-32", code: "BUDGET-32", tier: "BEAST", cpu: "500% CPU", ram: "32 GB RAM", storage: "100 GB NVMe SSD", network: "1Gbps", protection: "DDoS Protection Included", priceInr: 960 },
+      { id: "budget-48", code: "BUDGET-48", tier: "TITAN", cpu: "550% CPU", ram: "48 GB RAM", storage: "110 GB NVMe SSD", network: "1Gbps", protection: "DDoS Protection Included", priceInr: 1440 },
+      { id: "budget-64", code: "BUDGET-64", tier: "ULTIMATE", cpu: "600% CPU", ram: "64 GB RAM", storage: "120 GB NVMe SSD", network: "1Gbps", protection: "DDoS Protection Included", priceInr: 1920 },
+    ],
+  },
+  {
+    id: "mc-premium",
+    tabLabel: "Premium MC",
+    rateInrPerGb: 40,
+    seriesTitle: "MAGGIE HOST | PREMIUM PLANS",
+    seriesSubtitle: "AMD POWER SERIES — Built Different.",
+    isVps: false,
+    includedFeatures: [
+      "AMD High-Performance CPU",
+      "High CPU Allocation",
+      "Premium NVMe SSD Storage",
+      "1Gbps Network Port",
+      "Advanced DDoS Protection",
+      "Full SFTP Access",
+      "Instant Server Deployment",
+      "Priority Technical Support",
+      "Flexible Plan Upgrades",
+    ],
+    plans: [
+      { id: "premium-2", code: "PREMIUM-2", tier: "IGNITE", cpu: "100% CPU", ram: "2 GB RAM", storage: "10 GB NVMe SSD", network: "1Gbps", protection: "Advanced DDoS Protection", priceInr: 80 },
+      { id: "premium-4", code: "PREMIUM-4", tier: "BOOST", cpu: "200% CPU", ram: "4 GB RAM", storage: "20 GB NVMe SSD", network: "1Gbps", protection: "Advanced DDoS Protection", priceInr: 160 },
+      { id: "premium-6", code: "PREMIUM-6", tier: "FURY", cpu: "300% CPU", ram: "6 GB RAM", storage: "30 GB NVMe SSD", network: "1Gbps", protection: "Advanced DDoS Protection", priceInr: 240 },
+      { id: "premium-8", code: "PREMIUM-8", tier: "POPULAR", cpu: "400% CPU", ram: "8 GB RAM", storage: "40 GB NVMe SSD", network: "1Gbps", protection: "Advanced DDoS Protection", priceInr: 320, popular: true },
+      { id: "premium-10", code: "PREMIUM-10", tier: "OVERDRIVE", cpu: "500% CPU", ram: "10 GB RAM", storage: "50 GB NVMe SSD", network: "1Gbps", protection: "Advanced DDoS Protection", priceInr: 400 },
+      { id: "premium-12", code: "PREMIUM-12", tier: "BEAST", cpu: "600% CPU", ram: "12 GB RAM", storage: "60 GB NVMe SSD", network: "1Gbps", protection: "Advanced DDoS Protection", priceInr: 480 },
+      { id: "premium-16", code: "PREMIUM-16", tier: "ELITE", cpu: "700% CPU", ram: "16 GB RAM", storage: "70 GB NVMe SSD", network: "1Gbps", protection: "Advanced DDoS Protection", priceInr: 640 },
+      { id: "premium-24", code: "PREMIUM-24", tier: "TITAN", cpu: "800% CPU", ram: "24 GB RAM", storage: "80 GB NVMe SSD", network: "1Gbps", protection: "Advanced DDoS Protection", priceInr: 960 },
+      { id: "premium-32", code: "PREMIUM-32", tier: "APEX", cpu: "1000% CPU", ram: "32 GB RAM", storage: "100 GB NVMe SSD", network: "1Gbps", protection: "Advanced DDoS Protection", priceInr: 1280 },
+      { id: "premium-48", code: "PREMIUM-48", tier: "OVERLORD", cpu: "1100% CPU", ram: "48 GB RAM", storage: "110 GB NVMe SSD", network: "1Gbps", protection: "Advanced DDoS Protection", priceInr: 1920 },
+      { id: "premium-64", code: "PREMIUM-64", tier: "GOD MODE", cpu: "1200% CPU", ram: "64 GB RAM", storage: "120 GB NVMe SSD", network: "1Gbps", protection: "Advanced DDoS Protection", priceInr: 2560 },
+    ],
+  },
+  {
+    id: "vps-budget",
+    tabLabel: "Budget VPS",
+    rateInrPerGb: 50,
+    seriesTitle: "MAGGIE HOST | BUDGET VPS SERIES",
+    seriesSubtitle: "Reliable. Affordable. Built for Everyone.",
+    isVps: true,
+    includedFeatures: [
+      "KVM Virtualization",
+      "NVMe SSD Storage",
+      "Full Root Access",
+      "Multiple Linux OS Options",
+      "Complete Server Control",
+      "Upgrade Options Available",
+      "Technical Support",
+    ],
+    plans: [
+      { id: "bvps-1", code: "VPS-1", tier: "MICRO", cpu: "1 vCPU", ram: "1 GB RAM", storage: "20 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 50 },
+      { id: "bvps-2", code: "VPS-2", tier: "STARTER", cpu: "2 vCPU", ram: "2 GB RAM", storage: "40 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 100 },
+      { id: "bvps-4", code: "VPS-4", tier: "BASIC", cpu: "2 vCPU", ram: "4 GB RAM", storage: "60 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 200 },
+      { id: "bvps-6", code: "VPS-6", tier: "GROWTH", cpu: "3 vCPU", ram: "6 GB RAM", storage: "80 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 300 },
+      { id: "bvps-8", code: "VPS-8", tier: "PERFORMANCE", cpu: "4 vCPU", ram: "8 GB RAM", storage: "100 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 400, popular: true },
+      { id: "bvps-12", code: "VPS-12", tier: "PRO", cpu: "6 vCPU", ram: "12 GB RAM", storage: "150 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 600 },
+      { id: "bvps-16", code: "VPS-16", tier: "ELITE", cpu: "8 vCPU", ram: "16 GB RAM", storage: "200 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 800 },
     ],
   },
   {
@@ -107,7 +177,7 @@ const categories: PlanCategory[] = [
     rateInrPerGb: 70,
     seriesTitle: "MAGGIE HOST | PREMIUM VPS SERIES",
     seriesSubtitle: "High Performance. Greater Control. Premium Power.",
-    defaultPlanId: "pvps-8",
+    isVps: true,
     includedFeatures: [
       "KVM Virtualization",
       "High-Performance CPU Allocation",
@@ -119,75 +189,35 @@ const categories: PlanCategory[] = [
       "Flexible Resource Upgrades",
     ],
     plans: [
-      { id: "pvps-2", code: "PREMIUM-VPS-2", tier: "STARTER", cpu: "2 vCPU", ram: "2GB", storage: "50GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 140 },
-      { id: "pvps-4", code: "PREMIUM-VPS-4", tier: "BOOST", cpu: "3 vCPU", ram: "4GB", storage: "80GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 280 },
-      { id: "pvps-6", code: "PREMIUM-VPS-6", tier: "PERFORMANCE", cpu: "4 vCPU", ram: "6GB", storage: "100GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 420 },
-      { id: "pvps-8", code: "PREMIUM-VPS-8", tier: "ADVANCED", cpu: "6 vCPU", ram: "8GB", storage: "150GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 560, popular: true },
-      { id: "pvps-12", code: "PREMIUM-VPS-12", tier: "PRO", cpu: "8 vCPU", ram: "12GB", storage: "200GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 840 },
-      { id: "pvps-16", code: "PREMIUM-VPS-16", tier: "ELITE", cpu: "10 vCPU", ram: "16GB", storage: "250GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 1120 },
-      { id: "pvps-24", code: "PREMIUM-VPS-24", tier: "ULTIMATE", cpu: "12 vCPU", ram: "24GB", storage: "350GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 1680 },
-    ],
-  },
-  {
-    id: "vps-budget",
-    tabLabel: "Budget VPS",
-    rateInrPerGb: 50,
-    seriesTitle: "MAGGIE HOST | BUDGET VPS SERIES",
-    seriesSubtitle: "Reliable. Affordable. Built for Everyone.",
-    defaultPlanId: "bvps-8",
-    includedFeatures: [
-      "KVM Virtualization",
-      "NVMe SSD Storage",
-      "Full Root Access",
-      "Multiple Linux OS Options",
-      "Complete Server Control",
-      "Upgrade Options Available",
-      "Technical Support",
-    ],
-    plans: [
-      { id: "bvps-1", code: "VPS-1", tier: "MICRO", cpu: "1 vCPU", ram: "1GB", storage: "20GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 50 },
-      { id: "bvps-2", code: "VPS-2", tier: "STARTER", cpu: "2 vCPU", ram: "2GB", storage: "40GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 100 },
-      { id: "bvps-4", code: "VPS-4", tier: "BASIC", cpu: "2 vCPU", ram: "4GB", storage: "60GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 200 },
-      { id: "bvps-6", code: "VPS-6", tier: "GROWTH", cpu: "3 vCPU", ram: "6GB", storage: "80GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 300 },
-      { id: "bvps-8", code: "VPS-8", tier: "PERFORMANCE", cpu: "4 vCPU", ram: "8GB", storage: "100GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 400, popular: true },
-      { id: "bvps-12", code: "VPS-12", tier: "PRO", cpu: "6 vCPU", ram: "12GB", storage: "150GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 600 },
-      { id: "bvps-16", code: "VPS-16", tier: "ELITE", cpu: "8 vCPU", ram: "16GB", storage: "200GB NVMe SSD", network: "1Gbps Port", extraLabel: "Virtualization", extraValue: "KVM • Full Root", priceInr: 800 },
+      { id: "pvps-2", code: "PREMIUM-VPS-2", tier: "STARTER", cpu: "2 vCPU", ram: "2 GB RAM", storage: "50 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 140 },
+      { id: "pvps-4", code: "PREMIUM-VPS-4", tier: "BOOST", cpu: "3 vCPU", ram: "4 GB RAM", storage: "80 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 280 },
+      { id: "pvps-6", code: "PREMIUM-VPS-6", tier: "PERFORMANCE", cpu: "4 vCPU", ram: "6 GB RAM", storage: "100 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 420 },
+      { id: "pvps-8", code: "PREMIUM-VPS-8", tier: "ADVANCED", cpu: "6 vCPU", ram: "8 GB RAM", storage: "150 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 560, popular: true },
+      { id: "pvps-12", code: "PREMIUM-VPS-12", tier: "PRO", cpu: "8 vCPU", ram: "12 GB RAM", storage: "200 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 840 },
+      { id: "pvps-16", code: "PREMIUM-VPS-16", tier: "ELITE", cpu: "10 vCPU", ram: "16 GB RAM", storage: "250 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 1120 },
+      { id: "pvps-24", code: "PREMIUM-VPS-24", tier: "ULTIMATE", cpu: "12 vCPU", ram: "24 GB RAM", storage: "350 GB NVMe SSD", network: "1Gbps Port", protection: "KVM • Full Root Access", priceInr: 1680 },
     ],
   },
 ];
 
 const categoryIcons: Record<CategoryId, typeof Zap> = {
-  "mc-premium": Zap,
   "mc-budget": Shield,
-  "vps-premium": Cpu,
+  "mc-premium": Zap,
   "vps-budget": Server,
+  "vps-premium": Cpu,
 };
 
 export default function PricingSection() {
   const { currency, setCurrencyCode, formatPrice } = useCurrency();
   const [activeCategoryId, setActiveCategoryId] =
     useState<CategoryId>("mc-premium");
-  const [selectedPlanIds, setSelectedPlanIds] = useState<
-    Record<CategoryId, string>
-  >({
-    "mc-premium": "premium-8",
-    "mc-budget": "budget-8",
-    "vps-premium": "pvps-8",
-    "vps-budget": "bvps-8",
-  });
+  const [activeLocationId, setActiveLocationId] =
+    useState<LocationId>("india");
 
   const activeCategory =
-    categories.find((c) => c.id === activeCategoryId) ?? categories[0];
-  const selectedPlan =
-    activeCategory.plans.find((p) => p.id === selectedPlanIds[activeCategoryId]) ??
-    activeCategory.plans[0];
-
-  const handleSelectPlan = (planId: string) => {
-    setSelectedPlanIds((prev) => ({
-      ...prev,
-      [activeCategoryId]: planId,
-    }));
-  };
+    categories.find((c) => c.id === activeCategoryId) ?? categories[1];
+  const activeLocation =
+    locations.find((l) => l.id === activeLocationId) ?? locations[0];
 
   return (
     <section
@@ -195,286 +225,236 @@ export default function PricingSection() {
       aria-labelledby="pricing-heading"
       className="px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-14 sm:py-20 lg:py-24"
     >
-      <div className="w-full max-w-[1536px] mx-auto">
-        {/* Header Row + Inline Currency Pills */}
+      <div className="w-full max-w-[1380px] mx-auto">
+        {/* Centered Header (matching reference layout) */}
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
-            <div>
-              <div className="inline-flex items-center gap-2 mb-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#eab308]" />
-                <span className="text-xs font-bold uppercase tracking-wider text-[#a16207]">
-                  Minecraft &amp; KVM VPS Hosting
-                </span>
-              </div>
-              <h2
-                id="pricing-heading"
-                className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight"
-              >
-                Our Pricing Plans
-              </h2>
-            </div>
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <h2
+              id="pricing-heading"
+              className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-[1.1]"
+            >
+              Choose the perfect plan
+              <br />
+              <span className="text-[#eab308]">for your community</span>
+            </h2>
+            <p className="mt-3 text-slate-600 text-sm sm:text-base font-medium">
+              {activeCategory.seriesTitle} — {activeCategory.seriesSubtitle}
+            </p>
+          </div>
+        </Reveal>
 
-            <div className="flex flex-col sm:items-end gap-2.5">
-              <div
-                role="group"
-                aria-label="Currency selector"
-                className="inline-flex flex-wrap items-center gap-1 bg-white border border-yellow-200 rounded-2xl p-1 shadow-2xs"
-              >
-                {CURRENCIES.map((c) => {
-                  const active = c.code === currency.code;
-                  return (
-                    <button
-                      key={c.code}
-                      type="button"
-                      onClick={() => setCurrencyCode(c.code as CurrencyCode)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
-                        active
-                          ? "bg-[#facc15] text-slate-950 shadow-2xs"
-                          : "text-slate-600 hover:bg-[#fefce8] hover:text-slate-950"
+        {/* Centered Segmented Category Pill Bar */}
+        <Reveal delay={70}>
+          <div className="flex flex-col items-center gap-4 mb-6 sm:mb-8">
+            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 bg-white border border-yellow-200 rounded-2xl p-1.5 shadow-xs">
+              {categories.map((cat) => {
+                const Icon = categoryIcons[cat.id];
+                const isActive = cat.id === activeCategoryId;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveCategoryId(cat.id)}
+                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all duration-200 cursor-pointer ${
+                      isActive
+                        ? "bg-[#facc15] text-slate-950 shadow-sm"
+                        : "text-slate-600 hover:text-slate-950 hover:bg-[#fefce8]"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    <span>{cat.tabLabel}</span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
+                        isActive
+                          ? "bg-slate-950 text-[#facc15]"
+                          : "bg-yellow-50 text-[#a16207]"
                       }`}
                     >
-                      {c.symbol} {c.code}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="text-slate-600 font-medium text-xs sm:text-sm max-w-md sm:text-right leading-relaxed">
-                Switch currency anytime. Transparent pricing with zero hidden
-                fees.
-              </p>
+                      {formatPrice(cat.rateInrPerGb)}/GB
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Currency Pills */}
+            <div
+              role="group"
+              aria-label="Currency selector"
+              className="inline-flex flex-wrap items-center justify-center gap-1 bg-white border border-yellow-200/90 rounded-xl p-1 shadow-2xs"
+            >
+              {CURRENCIES.map((c) => {
+                const active = c.code === currency.code;
+                return (
+                  <button
+                    key={c.code}
+                    type="button"
+                    onClick={() => setCurrencyCode(c.code as CurrencyCode)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-black transition-all cursor-pointer ${
+                      active
+                        ? "bg-slate-950 text-[#facc15]"
+                        : "text-slate-600 hover:bg-[#fefce8] hover:text-slate-950"
+                    }`}
+                  >
+                    {c.symbol} {c.code}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </Reveal>
 
-        {/* Category Switcher Tabs */}
-        <Reveal delay={80}>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6 sm:mb-8">
-            {categories.map((cat) => {
-              const Icon = categoryIcons[cat.id];
-              const isActive = cat.id === activeCategoryId;
+        {/* Centered Location Selector Cards (matching reference layout) */}
+        <Reveal delay={120}>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto mb-10">
+            {locations.map((loc) => {
+              const isSelected = loc.id === activeLocationId;
               return (
                 <button
-                  key={cat.id}
+                  key={loc.id}
                   type="button"
-                  onClick={() => setActiveCategoryId(cat.id)}
-                  className={`flex items-center justify-between gap-2 px-3.5 py-3 sm:px-5 sm:py-4 rounded-2xl border text-left transition-all duration-300 cursor-pointer hover:-translate-y-0.5 active:scale-[0.98] ${
-                    isActive
-                      ? "bg-[#facc15] border-[#eab308] text-slate-950 shadow-md shadow-yellow-500/15"
-                      : "bg-white border-yellow-200/90 hover:border-yellow-400 text-slate-800 hover:bg-[#fefce8]"
+                  onClick={() => setActiveLocationId(loc.id)}
+                  className={`flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 ${
+                    isSelected
+                      ? "bg-[#FEFCE8] border-2 border-[#eab308] shadow-xs"
+                      : "bg-white border-yellow-200/80 hover:border-yellow-400"
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div
-                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                        isActive
-                          ? "bg-slate-950 text-[#facc15]"
-                          : "bg-[#fef9c3] text-[#a16207]"
-                      }`}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      className="text-2xl leading-none select-none shrink-0"
+                      aria-hidden="true"
                     >
-                      <Icon className="w-4 h-4" />
-                    </div>
+                      {loc.flag}
+                    </span>
                     <div className="min-w-0">
-                      <p className="text-xs sm:text-sm font-black truncate">
-                        {cat.tabLabel}
+                      <p className="text-sm font-black text-slate-950 leading-tight">
+                        {loc.name}
                       </p>
-                      <p
-                        className={`text-[10px] sm:text-[11px] font-bold ${
-                          isActive ? "text-slate-800" : "text-slate-500"
-                        }`}
-                      >
-                        {cat.plans.length} Plans •{" "}
-                        {formatPrice(cat.rateInrPerGb)}/GB
+                      <p className="text-[11px] font-semibold text-slate-500 truncate mt-0.5">
+                        {loc.cpuSpec}
                       </p>
                     </div>
                   </div>
+                  <span className="text-[10px] font-bold text-[#a16207] bg-[#fef9c3] px-2 py-0.5 rounded-full shrink-0">
+                    {loc.ping}
+                  </span>
                 </button>
               );
             })}
           </div>
         </Reveal>
 
-        {/* Series Banner */}
-        <Reveal delay={140}>
-          <div
-            key={activeCategory.id}
-            className="animate-panel-pop flex flex-wrap items-center justify-between gap-3 bg-[#fef9c3] border border-[#fde047] rounded-2xl px-4 py-3 sm:px-6 sm:py-3.5 mb-6"
-          >
-            <div>
-              <p className="text-xs sm:text-sm font-black tracking-wide text-slate-950 uppercase">
-                {activeCategory.seriesTitle}
-              </p>
-              <p className="text-xs font-semibold text-[#854d0e]">
-                {activeCategory.seriesSubtitle}
-              </p>
-            </div>
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-slate-950 text-[#facc15] text-xs font-black uppercase tracking-wider">
-              {formatPrice(activeCategory.rateInrPerGb)}/GB OF RAM
-            </span>
-          </div>
-        </Reveal>
+        {/* 3-Column Plan Cards Grid (matching reference layout) */}
+        <div
+          key={`${activeCategory.id}-${activeLocation.id}-${currency.code}`}
+          className="animate-panel-pop grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+        >
+          {activeCategory.plans.map((plan) => (
+            <div
+              key={plan.id}
+              className={`group relative bg-white rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
+                plan.popular
+                  ? "border-2 border-[#eab308] shadow-md shadow-yellow-500/10 bg-gradient-to-b from-[#FEFCE8]/70 to-white"
+                  : "border border-yellow-200/90 hover:border-[#eab308] shadow-2xs"
+              }`}
+            >
+              {plan.popular && (
+                <span className="absolute -top-3 right-5 bg-[#facc15] text-slate-950 border border-yellow-400 text-[10px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full shadow-2xs">
+                  Most Popular
+                </span>
+              )}
 
-        {/* Master-Detail Grid */}
-        <Reveal delay={180}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-8 items-start">
-            {/* Plan Selector List */}
-            <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-col gap-2 sm:gap-2.5 max-h-[620px] lg:overflow-y-auto lg:pr-1">
-              {activeCategory.plans.map((plan) => {
-                const isSelected = plan.id === selectedPlan.id;
-                return (
-                  <button
-                    key={plan.id}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => handleSelectPlan(plan.id)}
-                    className={`relative w-full flex flex-col lg:flex-row items-center lg:justify-between gap-1 lg:gap-2 px-3 py-3 lg:px-4 lg:py-3.5 rounded-xl lg:rounded-2xl text-center lg:text-left transition-all duration-200 cursor-pointer active:scale-[0.99] ${
-                      isSelected
-                        ? "bg-[#fef9c3] border-2 border-[#eab308] shadow-xs lg:translate-x-1"
-                        : "bg-white border border-yellow-200/80 hover:border-yellow-400 hover:bg-[#fefce8]/70"
-                    }`}
-                  >
-                    <div className="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-2">
-                      <span
-                        className={`text-xs sm:text-sm font-black leading-tight ${
-                          isSelected ? "text-slate-950" : "text-slate-800"
-                        }`}
-                      >
-                        {plan.code}
-                        <span className="hidden sm:inline text-slate-400 font-semibold mx-1">
-                          |
-                        </span>
-                        <span className="block sm:inline text-[11px] sm:text-xs font-bold text-[#a16207]">
-                          {plan.tier}
-                        </span>
-                      </span>
-                      {plan.popular && (
-                        <span className="hidden lg:inline-block text-[10px] font-black uppercase tracking-wider bg-[#facc15] text-slate-950 px-2 py-0.5 rounded-full border border-yellow-400">
-                          Popular
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex items-baseline gap-1">
-                      <span
-                        className={`text-sm sm:text-base font-black ${
-                          isSelected ? "text-[#a16207]" : "text-slate-700"
-                        }`}
-                      >
-                        {formatPrice(plan.priceInr)}
-                      </span>
-                      <span className="hidden lg:inline text-xs text-slate-400 font-medium">
-                        /mo
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Selected Plan Detail Panel */}
-            <div className="lg:col-span-7 lg:sticky lg:top-24">
-              <div
-                key={`${selectedPlan.id}-${currency.code}`}
-                className="animate-panel-pop bg-white lg:bg-[#FEFCE8] border border-[#fde047] rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-10 shadow-xs flex flex-col justify-between relative overflow-hidden"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-4">
-                    <div>
-                      <p className="text-[11px] font-black uppercase tracking-wider text-[#a16207] mb-0.5">
-                        {activeCategory.tabLabel}
-                      </p>
-                      <h3 className="text-xl sm:text-3xl font-black text-slate-950">
-                        {selectedPlan.code} | {selectedPlan.tier}
-                      </h3>
-                    </div>
-                    {selectedPlan.popular ? (
-                      <span className="bg-[#facc15] text-slate-950 border border-yellow-400 text-[11px] sm:text-xs font-black px-3 sm:px-3.5 py-1 rounded-full uppercase tracking-wider">
-                        Popular Choice
-                      </span>
+              <div>
+                {/* Card Header: Icon + Name + Location Pill */}
+                <div className="flex items-center gap-3.5 mb-5">
+                  <div className="w-12 h-12 rounded-xl bg-[#fef9c3] border border-[#fde047] text-[#a16207] flex items-center justify-center shrink-0 group-hover:bg-[#facc15] group-hover:text-slate-950 transition-colors">
+                    {activeCategory.isVps ? (
+                      <Server className="w-6 h-6" />
                     ) : (
-                      <span className="bg-white text-[#a16207] border border-[#fde047] text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 rounded-full uppercase tracking-wider">
-                        {formatPrice(activeCategory.rateInrPerGb)}/GB Plan
-                      </span>
+                      <Box className="w-6 h-6" />
                     )}
                   </div>
-
-                  {/* Price */}
-                  <div className="flex items-baseline gap-1.5 sm:gap-2 my-2 sm:my-4">
-                    <span className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight">
-                      {formatPrice(selectedPlan.priceInr)}
-                    </span>
-                    <span className="text-slate-500 font-semibold text-xs sm:text-sm">
-                      /month
-                    </span>
-                  </div>
-
-                  {/* 4 Spec Cards */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 my-5 sm:my-6">
-                    <div className="bg-[#fefce8] lg:bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl p-3 sm:p-4 text-center transition-transform duration-200 hover:-translate-y-0.5">
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                        RAM
-                      </p>
-                      <p className="text-sm sm:text-lg font-black text-slate-950">
-                        {selectedPlan.ram}
-                      </p>
+                  <div className="min-w-0">
+                    <h3 className="text-base sm:text-lg font-black text-slate-950 leading-tight truncate">
+                      {plan.code}{" "}
+                      <span className="text-[#a16207] font-extrabold text-xs sm:text-sm">
+                        | {plan.tier}
+                      </span>
+                    </h3>
+                    <div className="inline-flex items-center gap-1.5 mt-1 px-2 py-0.5 rounded-md bg-[#fefce8] border border-yellow-200 text-[11px] font-bold text-slate-700">
+                      <span aria-hidden="true">{activeLocation.flag}</span>
+                      <span>{activeLocation.name}</span>
                     </div>
-                    <div className="bg-[#fefce8] lg:bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl p-3 sm:p-4 text-center transition-transform duration-200 hover:-translate-y-0.5">
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                        CPU
-                      </p>
-                      <p className="text-sm sm:text-lg font-black text-slate-950">
-                        {selectedPlan.cpu}
-                      </p>
-                    </div>
-                    <div className="bg-[#fefce8] lg:bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl p-3 sm:p-4 text-center transition-transform duration-200 hover:-translate-y-0.5">
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                        Storage
-                      </p>
-                      <p className="text-xs sm:text-sm font-black text-slate-950">
-                        {selectedPlan.storage}
-                      </p>
-                    </div>
-                    <div className="bg-[#fefce8] lg:bg-white border border-[#fde68a] rounded-xl sm:rounded-2xl p-3 sm:p-4 text-center transition-transform duration-200 hover:-translate-y-0.5">
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                        {selectedPlan.extraLabel}
-                      </p>
-                      <p className="text-xs sm:text-sm font-black text-slate-950">
-                        {selectedPlan.extraValue}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Features Checklist */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 my-5 sm:my-6">
-                    {activeCategory.includedFeatures.map((feat) => (
-                      <div
-                        key={feat}
-                        className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800"
-                      >
-                        <span className="w-4 h-4 rounded-full bg-[#facc15] text-slate-950 flex items-center justify-center shrink-0 text-[10px] font-black">
-                          ✓
-                        </span>
-                        <span>{feat}</span>
-                      </div>
-                    ))}
                   </div>
                 </div>
 
-                {/* Order CTA */}
-                <div className="pt-4 border-t border-[#fde68a]">
-                  <a
-                    href="https://discord.gg/yqhd6xwJyC"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-shimmer w-full py-3.5 sm:py-4 px-6 sm:px-8 rounded-xl bg-[#facc15] hover:bg-[#eab308] text-slate-950 font-black text-sm sm:text-base text-center block shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all active:scale-[0.99] border border-yellow-400"
-                  >
-                    Deploy {selectedPlan.code} —{" "}
-                    {formatPrice(selectedPlan.priceInr)}/mo
-                  </a>
-                  <p className="text-center text-[11px] sm:text-xs text-slate-600 font-medium mt-3">
-                    Instant Setup • Global &amp; Local Payments • 24/7 Discord
-                    Support
-                  </p>
-                </div>
+                {/* Spec Rows with Icons */}
+                <ul className="space-y-2.5 text-xs sm:text-[13px] font-semibold text-slate-700 mb-6">
+                  <li className="flex items-center gap-2.5">
+                    <MemoryStick className="w-4 h-4 text-[#ca8a04] shrink-0" />
+                    <span>{plan.ram}</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Cpu className="w-4 h-4 text-[#ca8a04] shrink-0" />
+                    <span>{plan.cpu}</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <HardDrive className="w-4 h-4 text-[#ca8a04] shrink-0" />
+                    <span>{plan.storage}</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Shield className="w-4 h-4 text-[#ca8a04] shrink-0" />
+                    <span>
+                      {plan.protection} • {plan.network}
+                    </span>
+                  </li>
+                </ul>
               </div>
+
+              {/* Price + Order Now CTA */}
+              <div>
+                <div className="flex items-baseline gap-1.5 mb-4">
+                  <span className="text-2xl sm:text-3xl font-black text-[#ca8a04] tracking-tight">
+                    {formatPrice(plan.priceInr)}
+                  </span>
+                  <span className="text-xs font-semibold text-slate-400">
+                    /mo
+                  </span>
+                </div>
+
+                <a
+                  href={DISCORD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-shimmer w-full py-2.5 sm:py-3 px-4 rounded-xl bg-[#facc15] hover:bg-[#eab308] text-slate-950 font-black text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-xs hover:shadow-md transition-all active:scale-[0.98] border border-yellow-400"
+                >
+                  <span>Order Now</span>
+                  <ChevronRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Included Features Strip */}
+        <Reveal delay={160}>
+          <div className="mt-8 sm:mt-10 bg-[#FEFCE8] border border-[#fde68a] rounded-2xl sm:rounded-3xl p-5 sm:p-7">
+            <p className="text-xs font-black uppercase tracking-wider text-[#a16207] mb-3.5 text-center sm:text-left">
+              Included with every {activeCategory.tabLabel} plan
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+              {activeCategory.includedFeatures.map((feat) => (
+                <div
+                  key={feat}
+                  className="flex items-center gap-2 text-xs font-semibold text-slate-800"
+                >
+                  <span className="w-4 h-4 rounded-full bg-[#facc15] text-slate-950 flex items-center justify-center shrink-0">
+                    <Check className="w-2.5 h-2.5 stroke-[3]" />
+                  </span>
+                  <span>{feat}</span>
+                </div>
+              ))}
             </div>
           </div>
         </Reveal>
