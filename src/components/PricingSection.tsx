@@ -20,7 +20,7 @@ import {
 } from "@/context/CurrencyContext";
 
 type CategoryId = "mc-budget" | "mc-premium" | "vps-budget" | "vps-premium";
-type LocationId = "india" | "singapore" | "germany";
+type LocationId = "india-mumbai" | "india-delhi" | "singapore" | "germany";
 
 interface PlanItem {
   id: string;
@@ -49,7 +49,7 @@ interface PlanCategory {
 interface ServerLocation {
   id: LocationId;
   name: string;
-  flag: string;
+  countryCode: "IN" | "SG" | "DE";
   cpuSpec: string;
   ping: string;
 }
@@ -58,27 +58,75 @@ const DISCORD_URL = "https://discord.gg/yqhd6xwJyC";
 
 const locations: ServerLocation[] = [
   {
-    id: "india",
-    name: "India",
-    flag: "🇮🇳",
+    id: "india-mumbai",
+    name: "India (Mumbai)",
+    countryCode: "IN",
     cpuSpec: "AMD Power • NVMe",
-    ping: "~12ms",
+    ping: "~10ms",
+  },
+  {
+    id: "india-delhi",
+    name: "India (Delhi)",
+    countryCode: "IN",
+    cpuSpec: "AMD Power • NVMe",
+    ping: "~14ms",
   },
   {
     id: "singapore",
     name: "Singapore",
-    flag: "🇸🇬",
+    countryCode: "SG",
     cpuSpec: "AMD Power • NVMe",
     ping: "~35ms",
   },
   {
     id: "germany",
     name: "Germany",
-    flag: "🇩🇪",
+    countryCode: "DE",
     cpuSpec: "AMD Power • NVMe",
     ping: "~40ms EU",
   },
 ];
+
+function FlagIcon({
+  code,
+  size = "md",
+}: {
+  code: "IN" | "SG" | "DE";
+  size?: "sm" | "md";
+}) {
+  const cls =
+    size === "sm"
+      ? "w-4 h-4 rounded-full overflow-hidden shrink-0 border border-black/10"
+      : "w-7 h-7 rounded-full overflow-hidden shrink-0 border border-black/10 shadow-2xs";
+
+  if (code === "IN") {
+    return (
+      <svg viewBox="0 0 24 24" className={cls} aria-hidden="true">
+        <rect width="24" height="8" y="0" fill="#FF9933" />
+        <rect width="24" height="8" y="8" fill="#FFFFFF" />
+        <rect width="24" height="8" y="16" fill="#138808" />
+        <circle cx="12" cy="12" r="2.6" fill="none" stroke="#000080" strokeWidth="1.2" />
+      </svg>
+    );
+  }
+  if (code === "SG") {
+    return (
+      <svg viewBox="0 0 24 24" className={cls} aria-hidden="true">
+        <rect width="24" height="12" y="0" fill="#EF3340" />
+        <rect width="24" height="12" y="12" fill="#FFFFFF" />
+        <circle cx="8" cy="6.5" r="3" fill="#FFFFFF" />
+        <circle cx="9.2" cy="6.5" r="2.5" fill="#EF3340" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" className={cls} aria-hidden="true">
+      <rect width="24" height="8" y="0" fill="#111827" />
+      <rect width="24" height="8" y="8" fill="#DD0000" />
+      <rect width="24" height="8" y="16" fill="#FFCE00" />
+    </svg>
+  );
+}
 
 const categories: PlanCategory[] = [
   {
@@ -212,7 +260,7 @@ export default function PricingSection() {
   const [activeCategoryId, setActiveCategoryId] =
     useState<CategoryId>("mc-premium");
   const [activeLocationId, setActiveLocationId] =
-    useState<LocationId>("india");
+    useState<LocationId>("india-mumbai");
 
   const activeCategory =
     categories.find((c) => c.id === activeCategoryId) ?? categories[1];
@@ -308,7 +356,7 @@ export default function PricingSection() {
 
         {/* Centered Location Selector Cards (matching reference layout) */}
         <Reveal delay={120}>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl mx-auto mb-10">
             {locations.map((loc) => {
               const isSelected = loc.id === activeLocationId;
               return (
@@ -316,21 +364,16 @@ export default function PricingSection() {
                   key={loc.id}
                   type="button"
                   onClick={() => setActiveLocationId(loc.id)}
-                  className={`flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 ${
+                  className={`flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 ${
                     isSelected
                       ? "bg-[#FEFCE8] dark:bg-yellow-500/10 border-2 border-[#eab308] shadow-xs"
                       : "bg-white dark:bg-[#12161f] border-yellow-200/80 dark:border-slate-800 hover:border-yellow-400"
                   }`}
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span
-                      className="text-2xl leading-none select-none shrink-0"
-                      aria-hidden="true"
-                    >
-                      {loc.flag}
-                    </span>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <FlagIcon code={loc.countryCode} size="md" />
                     <div className="min-w-0">
-                      <p className="text-sm font-black text-slate-950 dark:text-white leading-tight">
+                      <p className="text-xs sm:text-sm font-black text-slate-950 dark:text-white leading-tight truncate">
                         {loc.name}
                       </p>
                       <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -385,7 +428,7 @@ export default function PricingSection() {
                       </span>
                     </h3>
                     <div className="inline-flex items-center gap-1.5 mt-1 px-2 py-0.5 rounded-md bg-[#fefce8] dark:bg-white/5 border border-yellow-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-300">
-                      <span aria-hidden="true">{activeLocation.flag}</span>
+                      <FlagIcon code={activeLocation.countryCode} size="sm" />
                       <span>{activeLocation.name}</span>
                     </div>
                   </div>
