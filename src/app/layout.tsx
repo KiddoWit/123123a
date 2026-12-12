@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { CurrencyProvider } from "@/context/CurrencyContext";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -47,11 +48,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className="font-sans antialiased bg-background text-text">
-        <Header />
-        <div className="min-h-screen bg-background text-text overflow-x-hidden">
-          {children}
-          <Footer />
-        </div>
+        <CurrencyProvider>
+          <Header />
+          <div className="min-h-screen bg-background text-text overflow-x-hidden">
+            {children}
+            <Footer />
+          </div>
+        </CurrencyProvider>
       </body>
     </html>
   );

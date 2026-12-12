@@ -2,44 +2,44 @@
 
 import { useState } from "react";
 import Reveal from "@/components/Reveal";
-
-const faqItems = [
-  {
-    question: "How fast is server deployment after payment?",
-    answer:
-      "Once your order is confirmed via our official Discord ticket, your Minecraft server or KVM VPS is deployed rapidly with full panel or root SSH credentials.",
-  },
-  {
-    question: "What payment methods do you accept for international & local clients?",
-    answer:
-      "We accept both international and local payment methods including PayPal, Crypto, Visa/Mastercard, as well as UPI, PhonePe, Google Pay, and Paytm. Open a ticket in our Discord server to pay with your preferred method.",
-  },
-  {
-    question: "What is the difference between Budget VPS and Premium VPS?",
-    answer:
-      "Budget VPS (₹50/GB) is built for affordable everyday hosting with KVM virtualization and NVMe SSDs. Premium VPS (₹70/GB) gives you higher-performance CPU allocation, larger NVMe SSD storage, and priority technical support.",
-  },
-  {
-    question:
-      "What is the difference between Budget Core and AMD Power Minecraft plans?",
-    answer:
-      "Budget Core (₹30/GB) is great for SMPs and friends on a budget with up to 600% CPU and included DDoS protection. AMD Power Premium Plans (₹40/GB) run on AMD High-Performance CPUs with up to 1200% CPU allocation, advanced DDoS protection, and priority support.",
-  },
-  {
-    question:
-      "Do all VPS plans come with KVM virtualization and Full Root Access?",
-    answer:
-      "Yes! Every single Budget VPS and Premium VPS plan includes true KVM virtualization, full root SSH access, a 1Gbps network port, and multiple Linux OS templates (Ubuntu, Debian, CentOS, AlmaLinux, etc.).",
-  },
-  {
-    question: "Can I upgrade my Minecraft or VPS plan later without losing data?",
-    answer:
-      "Absolutely. All MaggiEHost plans support flexible, seamless resource upgrades so you can scale RAM, CPU, and NVMe storage anytime without wiping your worlds or files.",
-  },
-];
+import { useCurrency } from "@/context/CurrencyContext";
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { formatPrice } = useCurrency();
+
+  const faqItems = [
+    {
+      question: "How fast is server deployment after payment?",
+      answer:
+        "Once your order is confirmed via our official Discord ticket, your Minecraft server or KVM VPS is deployed rapidly with full panel or root SSH credentials.",
+    },
+    {
+      question: "What payment methods do you accept for international & local clients?",
+      answer:
+        "We accept both international and local payment methods including PayPal, Crypto, Visa/Mastercard, as well as UPI, PhonePe, Google Pay, and Paytm. Open a ticket in our Discord server to pay with your preferred method.",
+    },
+    {
+      question: "What is the difference between Budget VPS and Premium VPS?",
+      answer: `Budget VPS (${formatPrice(50)}/GB) is built for affordable everyday hosting with KVM virtualization and NVMe SSDs. Premium VPS (${formatPrice(70)}/GB) gives you higher-performance CPU allocation, larger NVMe SSD storage, and priority technical support.`,
+    },
+    {
+      question:
+        "What is the difference between Budget Core and AMD Power Minecraft plans?",
+      answer: `Budget Core (${formatPrice(30)}/GB) is great for SMPs and friends on a budget with up to 600% CPU and included DDoS protection. AMD Power Premium Plans (${formatPrice(40)}/GB) run on AMD High-Performance CPUs with up to 1200% CPU allocation, advanced DDoS protection, and priority support.`,
+    },
+    {
+      question:
+        "Do all VPS plans come with KVM virtualization and Full Root Access?",
+      answer:
+        "Yes! Every single Budget VPS and Premium VPS plan includes true KVM virtualization, full root SSH access, a 1Gbps network port, and multiple Linux OS templates (Ubuntu, Debian, CentOS, AlmaLinux, etc.).",
+    },
+    {
+      question: "Can I upgrade my Minecraft or VPS plan later without losing data?",
+      answer:
+        "Absolutely. All MaggiEHost plans support flexible, seamless resource upgrades so you can scale RAM, CPU, and NVMe storage anytime without wiping your worlds or files.",
+    },
+  ];
 
   const toggleIndex = (idx: number) => {
     setOpenIndex((prev) => (prev === idx ? null : idx));

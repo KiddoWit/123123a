@@ -2,9 +2,18 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { Globe } from "lucide-react";
+import {
+  CURRENCIES,
+  CurrencyCode,
+  useCurrency,
+} from "@/context/CurrencyContext";
+
+const DISCORD_URL = "https://discord.gg/yqhd6xwJyC";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { currency, setCurrencyCode } = useCurrency();
 
   useEffect(() => {
     if (mobileOpen) {
@@ -32,7 +41,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-7 lg:gap-8">
+          <nav className="hidden md:flex items-center gap-6 lg:gap-7">
             <a
               href="/#pricing"
               className="text-[13px] font-semibold text-slate-700 hover:text-[#ca8a04] transition-colors"
@@ -40,7 +49,7 @@ export default function Header() {
               Pricing
             </a>
             <a
-              href="https://discord.gg/yqhd6xwJyC"
+              href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[13px] font-semibold text-slate-700 hover:text-slate-950 transition-colors"
@@ -55,42 +64,82 @@ export default function Header() {
             >
               Panel
             </a>
+
+            {/* Currency Switcher */}
+            <div className="inline-flex items-center gap-1.5 bg-[#fefce8] border border-yellow-300 rounded-xl px-2.5 py-1.5">
+              <Globe className="w-3.5 h-3.5 text-[#a16207] shrink-0" aria-hidden="true" />
+              <select
+                aria-label="Select Currency"
+                value={currency.code}
+                onChange={(e) =>
+                  setCurrencyCode(e.target.value as CurrencyCode)
+                }
+                className="bg-transparent text-xs font-bold text-slate-900 outline-none cursor-pointer pr-1"
+              >
+                {CURRENCIES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <a
-              href="https://discord.gg/yqhd6xwJyC"
+              href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-1 inline-flex items-center justify-center px-5 py-2 rounded-xl text-xs sm:text-[13px] font-black bg-[#facc15] hover:bg-[#eab308] text-slate-950 transition-all cursor-pointer shadow-xs active:scale-95 border border-yellow-400"
+              className="btn-shimmer inline-flex items-center justify-center px-5 py-2 rounded-xl text-xs sm:text-[13px] font-black bg-[#facc15] hover:bg-[#eab308] text-slate-950 transition-all cursor-pointer shadow-xs active:scale-95 border border-yellow-400"
             >
               Join Discord
             </a>
           </nav>
 
-          {/* Mobile Hamburger Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden relative w-10 h-10 rounded-xl text-slate-700 hover:text-slate-950 hover:bg-yellow-50 flex items-center justify-center transition-all active:scale-90 cursor-pointer"
-            aria-label="Toggle menu"
-            aria-expanded={mobileOpen}
-          >
-            <div className="w-5 h-4 flex flex-col justify-between">
-              <span
-                className={`block h-0.5 bg-current rounded-full transition-all duration-300 origin-left ${
-                  mobileOpen ? "rotate-45 w-[22px]" : "w-5"
-                }`}
-              />
-              <span
-                className={`block h-0.5 bg-current rounded-full transition-all duration-300 ${
-                  mobileOpen ? "opacity-0 translate-x-2" : "opacity-100 w-5"
-                }`}
-              />
-              <span
-                className={`block h-0.5 bg-current rounded-full transition-all duration-300 origin-left ${
-                  mobileOpen ? "-rotate-45 w-[22px]" : "w-5"
-                }`}
-              />
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-2">
+            <div className="inline-flex items-center gap-1 bg-[#fefce8] border border-yellow-300 rounded-xl px-2 py-1.5">
+              <Globe className="w-3.5 h-3.5 text-[#a16207] shrink-0" aria-hidden="true" />
+              <select
+                aria-label="Select Currency"
+                value={currency.code}
+                onChange={(e) =>
+                  setCurrencyCode(e.target.value as CurrencyCode)
+                }
+                className="bg-transparent text-xs font-bold text-slate-900 outline-none cursor-pointer"
+              >
+                {CURRENCIES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.code} ({c.symbol})
+                  </option>
+                ))}
+              </select>
             </div>
-          </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="relative w-10 h-10 rounded-xl text-slate-700 hover:text-slate-950 hover:bg-yellow-50 flex items-center justify-center transition-all active:scale-90 cursor-pointer"
+              aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
+            >
+              <div className="w-5 h-4 flex flex-col justify-between">
+                <span
+                  className={`block h-0.5 bg-current rounded-full transition-all duration-300 origin-left ${
+                    mobileOpen ? "rotate-45 w-[22px]" : "w-5"
+                  }`}
+                />
+                <span
+                  className={`block h-0.5 bg-current rounded-full transition-all duration-300 ${
+                    mobileOpen ? "opacity-0 translate-x-2" : "opacity-100 w-5"
+                  }`}
+                />
+                <span
+                  className={`block h-0.5 bg-current rounded-full transition-all duration-300 origin-left ${
+                    mobileOpen ? "-rotate-45 w-[22px]" : "w-5"
+                  }`}
+                />
+              </div>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -113,7 +162,7 @@ export default function Header() {
               Pricing
             </a>
             <a
-              href="https://discord.gg/yqhd6xwJyC"
+              href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
@@ -133,7 +182,7 @@ export default function Header() {
 
             <div className="pt-6">
               <a
-                href="https://discord.gg/yqhd6xwJyC"
+                href={DISCORD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}

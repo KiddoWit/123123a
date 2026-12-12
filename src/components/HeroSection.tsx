@@ -1,9 +1,11 @@
 "use client";
 
 import { useVisitorCountry } from "@/hooks/useVisitorCountry";
+import { useCurrency } from "@/context/CurrencyContext";
 
 export default function HeroSection() {
   const country = useVisitorCountry();
+  const { formatPrice } = useCurrency();
 
   return (
     <section
@@ -67,7 +69,7 @@ export default function HeroSection() {
             >
               Experience ultra-low ping servers with advanced DDoS protection.
               Powered by AMD High-Performance CPUs, KVM virtualization, NVMe SSD
-              storage, and 1Gbps ports — starting at just ₹50/month.
+              storage, and 1Gbps ports — starting at just {formatPrice(50)}/month.
             </p>
 
             {/* CTA Buttons */}

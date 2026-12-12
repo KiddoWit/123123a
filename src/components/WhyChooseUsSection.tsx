@@ -2,52 +2,54 @@
 
 import Reveal from "@/components/Reveal";
 import { useVisitorCountry } from "@/hooks/useVisitorCountry";
-
-const comparisonRows = [
-  {
-    feature: "Starting Price",
-    maggiehost: "₹50/mo VPS • ₹60/mo MC",
-    others: "₹250+ / month",
-  },
-  {
-    feature: "Minecraft Hardware",
-    maggiehost: "AMD High-Performance CPUs",
-    others: "Oversold Older CPUs",
-  },
-  {
-    feature: "VPS Virtualization",
-    maggiehost: "Dedicated KVM + Full Root",
-    others: "Shared OpenVZ / LXC",
-  },
-  {
-    feature: "Storage Type",
-    maggiehost: "Enterprise NVMe SSD",
-    others: "SATA SSD / HDD",
-  },
-  {
-    feature: "Network Port",
-    maggiehost: "1Gbps High-Speed Port",
-    others: "100Mbps Throttled",
-  },
-  {
-    feature: "DDoS Mitigation",
-    maggiehost: "Advanced Always-On Shield",
-    others: "Basic / Paid Addon",
-  },
-  {
-    feature: "Global & Local Payments",
-    maggiehost: "PayPal, Crypto, Cards, UPI",
-    others: "Limited Gateways",
-  },
-  {
-    feature: "Customer Support",
-    maggiehost: "24/7 Discord & Priority Ticket",
-    others: "Slow Email Only",
-  },
-];
+import { useCurrency } from "@/context/CurrencyContext";
 
 export default function WhyChooseUsSection() {
   const country = useVisitorCountry();
+  const { formatPrice } = useCurrency();
+
+  const comparisonRows = [
+    {
+      feature: "Starting Price",
+      maggiehost: `${formatPrice(50)}/mo VPS • ${formatPrice(60)}/mo MC`,
+      others: `${formatPrice(250)}+ / month`,
+    },
+    {
+      feature: "Minecraft Hardware",
+      maggiehost: "AMD High-Performance CPUs",
+      others: "Oversold Older CPUs",
+    },
+    {
+      feature: "VPS Virtualization",
+      maggiehost: "Dedicated KVM + Full Root",
+      others: "Shared OpenVZ / LXC",
+    },
+    {
+      feature: "Storage Type",
+      maggiehost: "Enterprise NVMe SSD",
+      others: "SATA SSD / HDD",
+    },
+    {
+      feature: "Network Port",
+      maggiehost: "1Gbps High-Speed Port",
+      others: "100Mbps Throttled",
+    },
+    {
+      feature: "DDoS Mitigation",
+      maggiehost: "Advanced Always-On Shield",
+      others: "Basic / Paid Addon",
+    },
+    {
+      feature: "Global & Local Payments",
+      maggiehost: "PayPal, Crypto, Cards, UPI",
+      others: "Limited Gateways",
+    },
+    {
+      feature: "Customer Support",
+      maggiehost: "24/7 Discord & Priority Ticket",
+      others: "Slow Email Only",
+    },
+  ];
 
   const highlights = [
     {
