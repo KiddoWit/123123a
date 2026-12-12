@@ -131,11 +131,11 @@ export default function IntroSplash() {
 
     const exitTimer = setTimeout(() => {
       setPhase("exiting");
-    }, 2200);
+    }, 3000);
 
     const doneTimer = setTimeout(() => {
       setPhase("done");
-    }, 2900);
+    }, 3750);
 
     return () => {
       clearTimeout(exitTimer);
@@ -154,10 +154,10 @@ export default function IntroSplash() {
       role="status"
       aria-live="polite"
       onClick={() => setPhase("exiting")}
-      className={`fixed inset-0 z-[100] flex items-center justify-center px-6 cursor-pointer select-none transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`fixed inset-0 z-[9999] flex items-center justify-center px-6 cursor-pointer select-none transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isExiting
           ? "opacity-0 backdrop-blur-none bg-transparent pointer-events-none"
-          : "opacity-100 backdrop-blur-2xl bg-[#fffdf5]/75 dark:bg-[#0b0d12]/80"
+          : "opacity-100 backdrop-blur-xl bg-[#fffdf5]/55 dark:bg-[#0b0d12]/65"
       }`}
     >
       {/* Golden Ambient Glow */}
@@ -213,11 +213,15 @@ export default function IntroSplash() {
           className="animate-intro-line origin-center mt-6 h-1.5 w-36 sm:w-48 rounded-full bg-gradient-to-r from-transparent via-[#facc15] to-transparent"
         />
 
-        {soundBlocked && (
-          <div className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 opacity-80">
+        {soundBlocked ? (
+          <div className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
             <Volume2 className="w-3.5 h-3.5 text-[#ca8a04] dark:text-[#facc15]" />
-            <span>Click anywhere to enable intro sound</span>
+            <span>Click anywhere for sound &amp; enter</span>
           </div>
+        ) : (
+          <p className="mt-5 text-[11px] font-semibold tracking-wider uppercase text-slate-500 dark:text-slate-400">
+            Click anywhere to enter
+          </p>
         )}
       </div>
     </div>
