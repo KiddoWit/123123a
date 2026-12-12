@@ -129,6 +129,41 @@ body {
   }
 }
 
+@keyframes intro-word-in {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes intro-line-grow {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-intro-word {
+  animation: intro-word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-intro-line {
+  animation: intro-line-grow 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .animate-glow-float {
   animation: glow-float 6s ease-in-out infinite;
 }

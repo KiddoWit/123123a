@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import IntroSplash from "@/components/IntroSplash";
 import OfferBar from "@/components/OfferBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -52,6 +53,7 @@ export default function RootLayout({
       <body className="font-sans antialiased bg-background text-text transition-colors duration-300">
         <ThemeProvider>
           <CurrencyProvider>
+            <IntroSplash />
             <OfferBar />
             <Header />
             <div className="min-h-screen bg-background text-text overflow-x-hidden transition-colors duration-300">
