@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import OfferBar from "@/components/OfferBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CurrencyProvider } from "@/context/CurrencyContext";
@@ -49,6 +50,7 @@ export default function RootLayout({
     <html lang="en" className={inter.variable}>
       <body className="font-sans antialiased bg-background text-text">
         <CurrencyProvider>
+          <OfferBar />
           <Header />
           <div className="min-h-screen bg-background text-text overflow-x-hidden">
             {children}
