@@ -52,6 +52,7 @@ interface ServerLocation {
   countryCode: "IN" | "SG" | "DE";
   cpuSpec: string;
   ping: string;
+  enterpriseOnly?: boolean;
 }
 
 const DISCORD_URL = "https://discord.gg/yqhd6xwJyC";
@@ -75,8 +76,9 @@ const locations: ServerLocation[] = [
     id: "singapore",
     name: "Singapore",
     countryCode: "SG",
-    cpuSpec: "AMD Power • NVMe",
-    ping: "~35ms",
+    cpuSpec: "Enterprise Only • NVMe",
+    ping: "Enterprise",
+    enterpriseOnly: true,
   },
   {
     id: "germany",
@@ -267,6 +269,19 @@ export default function PricingSection() {
   const activeLocation =
     locations.find((l) => l.id === activeLocationId) ?? locations[0];
 
+  const isBudgetCategory =
+    activeCategoryId === "mc-budget" || activeCategoryId === "vps-budget";
+  const isSingaporeBudgetBlocked =
+    Boolean(activeLocation.enterpriseOnly) && isBudgetCategory;
+
+  const handleSelectLocation = (locId: LocationId) => {
+    setActiveLocationId(locId);
+    if (locId === "singapore") {
+      if (activeCategoryId === "mc-budget") setActiveCategoryId("mc-premium");
+      if (activeCategoryId === "vps-budget") setActiveCategoryId("vps-premium");
+    }
+  };
+
   return (
     <section
       id="pricing"
@@ -363,7 +378,7 @@ export default function PricingSection() {
                 <button
                   key={loc.id}
                   type="button"
-                  onClick={() => setActiveLocationId(loc.id)}
+                  onClick={() => handleSelectLocation(loc.id)}
                   className={`flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 ${
                     isSelected
                       ? "bg-[#FEFCE8] dark:bg-yellow-500/10 border-2 border-[#eab308] shadow-xs"
@@ -390,7 +405,45 @@ export default function PricingSection() {
           </div>
         </Reveal>
 
-        {/* 3-Column Plan Cards Grid (matching reference layout) */}
+        {/* 3-Column Plan Cards Grid (or Enterprise-Only Notice for Singapore Budget) */}
+        {isSingaporeBudgetBlocked ? (
+          <div className="animate-panel-pop max-w-2xl mx-auto bg-[#FEFCE8] dark:bg-[#12161f] border-2 border-[#eab308] rounded-3xl p-8 text-center shadow-sm">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fef9c3] dark:bg-yellow-500/15 border border-[#fde047] dark:border-yellow-500/30 text-xs font-black uppercase tracking-wider text-[#a16207] dark:text-[#facc15] mb-4">
+              <FlagIcon code="SG" size="sm" />
+              <span>Singapore — Enterprise Only</span>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white mb-2">
+              Only Enterprise / Premium Plans in Singapore
+            </h3>
+            <p className="text-sm font-medium text-slate-600 dark:text-slate-400 mb-6">
+              In Singapore we exclusively offer our highest-grade Enterprise
+              hardware. Choose a Premium plan for Singapore, or switch location
+              for Budget plans.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveCategoryId(
+                    activeCategoryId === "vps-budget"
+                      ? "vps-premium"
+                      : "mc-premium"
+                  )
+                }
+                className="btn-shimmer px-5 py-2.5 rounded-xl bg-[#facc15] hover:bg-[#eab308] text-slate-950 font-black text-xs sm:text-sm cursor-pointer transition-all border border-yellow-400"
+              >
+                View Singapore Enterprise Plans
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveLocationId("india-mumbai")}
+                className="px-5 py-2.5 rounded-xl bg-white dark:bg-[#171b26] hover:bg-[#fefce8] dark:hover:bg-[#1f2535] border border-yellow-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-xs sm:text-sm cursor-pointer transition-all"
+              >
+                Switch to India (Mumbai)
+              </button>
+            </div>
+          </div>
+        ) : (
         <div
           key={`${activeCategory.id}-${activeLocation.id}-${currency.code}`}
           className="animate-panel-pop grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
@@ -481,6 +534,7 @@ export default function PricingSection() {
             </div>
           ))}
         </div>
+        )}
 
         {/* Included Features Strip */}
         <Reveal delay={160}>
