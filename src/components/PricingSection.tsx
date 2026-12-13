@@ -10,7 +10,6 @@ import {
   MemoryStick,
   ChevronRight,
   Check,
-  Box,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import {
@@ -88,6 +87,118 @@ const locations: ServerLocation[] = [
     ping: "~40ms EU",
   },
 ];
+
+function MinecraftBlockIcon({ name }: { name: string }) {
+  const key = name.toLowerCase();
+
+  // Dirt / Grass Block
+  if (key.includes("dirt")) {
+    return (
+      <svg viewBox="0 0 16 16" className="w-8 h-8 rounded-md shadow-xs" shapeRendering="crispEdges" aria-hidden="true">
+        <rect width="16" height="16" fill="#8B5A2B" />
+        <rect width="16" height="4" y="0" fill="#4CAF50" />
+        <rect x="0" y="4" width="3" height="2" fill="#388E3C" />
+        <rect x="5" y="4" width="4" height="1" fill="#4CAF50" />
+        <rect x="11" y="4" width="3" height="2" fill="#388E3C" />
+        <rect x="2" y="8" width="2" height="2" fill="#6D4420" />
+        <rect x="9" y="7" width="3" height="2" fill="#A06B3B" />
+        <rect x="5" y="11" width="3" height="2" fill="#6D4420" />
+        <rect x="12" y="12" width="2" height="2" fill="#5C3819" />
+        <rect x="1" y="13" width="2" height="2" fill="#A06B3B" />
+      </svg>
+    );
+  }
+
+  // Wood Planks
+  if (key.includes("wood")) {
+    return (
+      <svg viewBox="0 0 16 16" className="w-8 h-8 rounded-md shadow-xs" shapeRendering="crispEdges" aria-hidden="true">
+        <rect width="16" height="16" fill="#B8874D" />
+        <rect width="16" height="1" y="3" fill="#7D5629" />
+        <rect width="16" height="1" y="7" fill="#7D5629" />
+        <rect width="16" height="1" y="11" fill="#7D5629" />
+        <rect width="16" height="1" y="15" fill="#7D5629" />
+        <rect x="7" y="0" width="1" height="3" fill="#7D5629" />
+        <rect x="3" y="4" width="1" height="3" fill="#7D5629" />
+        <rect x="11" y="8" width="1" height="3" fill="#7D5629" />
+        <rect x="6" y="12" width="1" height="3" fill="#7D5629" />
+        <rect x="1" y="1" width="4" height="1" fill="#CCA068" />
+        <rect x="6" y="5" width="6" height="1" fill="#CCA068" />
+        <rect x="2" y="9" width="5" height="1" fill="#CCA068" />
+        <rect x="9" y="13" width="5" height="1" fill="#CCA068" />
+      </svg>
+    );
+  }
+
+  // Cobblestone
+  if (key.includes("cobblestone")) {
+    return (
+      <svg viewBox="0 0 16 16" className="w-8 h-8 rounded-md shadow-xs" shapeRendering="crispEdges" aria-hidden="true">
+        <rect width="16" height="16" fill="#7F7F7F" />
+        <rect x="1" y="1" width="6" height="4" fill="#9E9E9E" />
+        <rect x="8" y="1" width="7" height="5" fill="#8C8C8C" />
+        <rect x="1" y="6" width="8" height="4" fill="#A6A6A6" />
+        <rect x="10" y="7" width="5" height="4" fill="#707070" />
+        <rect x="1" y="11" width="5" height="4" fill="#8C8C8C" />
+        <rect x="7" y="11" width="8" height="4" fill="#9E9E9E" />
+        <rect x="0" y="5" width="16" height="1" fill="#545454" />
+        <rect x="0" y="10" width="16" height="1" fill="#545454" />
+        <rect x="7" y="0" width="1" height="6" fill="#545454" />
+        <rect x="9" y="6" width="1" height="5" fill="#545454" />
+        <rect x="6" y="11" width="1" height="5" fill="#545454" />
+      </svg>
+    );
+  }
+
+  // Ore block helper (Coal, Copper, Iron, Gold, Redstone, Diamond, Emerald)
+  const orePalette: Record<string, { main: string; hi: string; base?: string }> = {
+    coal: { main: "#1F2937", hi: "#374151" },
+    copper: { main: "#D97736", hi: "#4BB59B" },
+    iron: { main: "#D8AF93", hi: "#F3D7C3" },
+    gold: { main: "#FACC15", hi: "#FEF08A" },
+    redstone: { main: "#DC2626", hi: "#F87171" },
+    diamond: { main: "#22D3EE", hi: "#A5F3FC" },
+    emerald: { main: "#10B981", hi: "#6EE7B7" },
+  };
+
+  for (const [oreKey, colors] of Object.entries(orePalette)) {
+    if (key.includes(oreKey)) {
+      return (
+        <svg viewBox="0 0 16 16" className="w-8 h-8 rounded-md shadow-xs" shapeRendering="crispEdges" aria-hidden="true">
+          <rect width="16" height="16" fill="#7D7D7D" />
+          <rect x="0" y="0" width="16" height="2" fill="#8E8E8E" />
+          <rect x="2" y="6" width="12" height="3" fill="#707070" />
+          <rect x="1" y="12" width="14" height="3" fill="#686868" />
+          {/* Ore clusters */}
+          <rect x="2" y="2" width="4" height="3" fill={colors.main} />
+          <rect x="3" y="2" width="2" height="1" fill={colors.hi} />
+          <rect x="10" y="3" width="4" height="3" fill={colors.main} />
+          <rect x="11" y="3" width="2" height="1" fill={colors.hi} />
+          <rect x="6" y="7" width="4" height="3" fill={colors.main} />
+          <rect x="7" y="7" width="2" height="1" fill={colors.hi} />
+          <rect x="2" y="11" width="3" height="3" fill={colors.main} />
+          <rect x="3" y="11" width="1" height="1" fill={colors.hi} />
+          <rect x="10" y="11" width="4" height="3" fill={colors.main} />
+          <rect x="11" y="11" width="2" height="1" fill={colors.hi} />
+        </svg>
+      );
+    }
+  }
+
+  // Netherite Block
+  return (
+    <svg viewBox="0 0 16 16" className="w-8 h-8 rounded-md shadow-xs" shapeRendering="crispEdges" aria-hidden="true">
+      <rect width="16" height="16" fill="#3B353B" />
+      <rect x="1" y="1" width="14" height="14" fill="#4B434B" />
+      <rect x="2" y="2" width="12" height="12" fill="#322C32" />
+      <rect x="4" y="4" width="8" height="8" fill="#463E46" />
+      <rect x="5" y="5" width="3" height="2" fill="#6B5E6B" />
+      <rect x="9" y="9" width="2" height="2" fill="#231E23" />
+      <rect x="1" y="1" width="14" height="1" fill="#635763" />
+      <rect x="1" y="14" width="14" height="1" fill="#211D21" />
+    </svg>
+  );
+}
 
 function FlagIcon({
   code,
@@ -466,11 +577,11 @@ export default function PricingSection() {
               <div>
                 {/* Card Header: Icon + Name + Location Pill */}
                 <div className="flex items-center gap-3.5 mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-[#fef9c3] dark:bg-yellow-500/15 border border-[#fde047] dark:border-yellow-500/30 text-[#a16207] dark:text-[#facc15] flex items-center justify-center shrink-0 group-hover:bg-[#facc15] group-hover:text-slate-950 transition-colors">
+                  <div className="w-12 h-12 rounded-xl bg-[#fef9c3] dark:bg-yellow-500/15 border border-[#fde047] dark:border-yellow-500/30 text-[#a16207] dark:text-[#facc15] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     {activeCategory.isVps ? (
                       <Server className="w-6 h-6" />
                     ) : (
-                      <Box className="w-6 h-6" />
+                      <MinecraftBlockIcon name={plan.code} />
                     )}
                   </div>
                   <div className="min-w-0">
